@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'
 }
 $rows = admin_query($pdo, 'SELECT q.*, u.full_name AS author FROM quotes q LEFT JOIN admin_users u ON u.id = q.created_by ORDER BY q.id DESC')->fetchAll();
 
-admin_head('Báo giá', 'bao-gia.css');
+admin_head('Báo giá', 'quan-ly.css');
 admin_bar($me, 'quotes');
 ?>
   <main class="container admin-main">

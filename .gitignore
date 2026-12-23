@@ -1,3 +1,7 @@
 # Gói zip tải về (bản sao của thư mục website/)
 ryvina-website.zip
 ryvina-commits.bundle
+# Nội dung sửa từ trang quản trị: thuộc về máy đang chạy website, không đưa lên GitHub
+website/data/website.json*
+website/assets/img/products/tai-len/
+website/assets/img/products/lg/tai-len/

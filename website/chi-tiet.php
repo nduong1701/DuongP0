@@ -56,7 +56,7 @@ $ask = [
 ][$type];
 
 $pageTitle = $p['name'] . ' – ' . $cat['name'] . ' – R&Y VINA';
-$pageDesc = $p['desc'] . ' ' . implode(', ', array_map(fn($k, $v) => $k . ' ' . $v, array_keys($key), $key)) . '.';
+$pageDesc = trim($p['desc'] . ' ' . implode(', ', array_map(fn($k, $v) => $k . ' ' . $v, array_keys($key), $key)));
 $pageImage = $img;
 require __DIR__ . '/includes/header.php';
 ?>
@@ -73,11 +73,13 @@ require __DIR__ . '/includes/header.php';
       <a class="tag" href="<?= e(url('san-pham.php?danh-muc=' . $p['cat'])) ?>"><?= e(($group['brand'] ? $group['name'] . ' · ' : '') . $cat['name']) ?></a>
       <h1><?= e($p['name']) ?></h1>
       <p class="pd-desc"><?= e($p['desc']) ?></p>
+      <?php if ($key): ?>
       <dl class="key-specs">
         <?php foreach ($key as $k => $v): ?>
           <div><?= $showIcons ? icon(spec_icon($k)) : '' ?><dt><?= e($k) ?></dt><dd><?= spec_value($v) ?></dd></div>
         <?php endforeach; ?>
       </dl>
+      <?php endif; ?>
       <div class="pd-actions">
         <a class="btn btn-accent btn-lg" href="<?= e(quote_url($p['name'])) ?>"><?= e(tr('Yêu cầu báo giá', 'Request a Quote')) ?> <?= icon('arrow', 'icon sm') ?></a>
         <?php if (!empty($cat['chon'])): ?>

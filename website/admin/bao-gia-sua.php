@@ -71,7 +71,7 @@ $jsData = [
     'currencies' => array_map(fn($c) => $c[1], $opt['currencies']), 'max' => QUOTE_MAX_ROWS,
     'texts' => array_intersect_key($set, array_flip(['terms_vi', 'terms_en', 'warranty_vi', 'warranty_en', 'department_vi', 'department_en'])),
 ];
-admin_head($title, 'bao-gia.css');
+admin_head($title, 'quan-ly.css');
 admin_bar($me, 'quotes');
 ?>
   <main class="container admin-main">

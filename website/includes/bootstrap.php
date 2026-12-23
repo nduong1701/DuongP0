@@ -29,25 +29,18 @@ if (!defined('IN_ADMIN')) {
 }
 define('LANG', $lang);
 
-$CATALOG = require __DIR__ . '/../data/' . (LANG === 'en' ? 'catalog.en.php' : 'catalog.php');
-// $PRODUCTS: mọi sản phẩm theo mã. Mã lấy từ 'slug', tên file ảnh, hoặc mã danh mục + số thứ tự (dao-phay-1).
-$PRODUCTS = [];
-foreach ($CATALOG['categories'] as $cid => &$cat) {
-    $cat['group'] ??= 'dung-cu';
-    foreach ($cat['products'] as $i => &$p) {
-        $slug = $p['slug'] ?? (empty($p['image']) ? '' : pathinfo($p['image'], PATHINFO_FILENAME));
-        if ($slug === '' || isset($PRODUCTS[$slug])) {
-            $slug = $cid . '-' . ($i + 1);
-        }
-        $p['slug'] = $slug;
-        $p['cat'] = $cid;
-        $PRODUCTS[$slug] = $p;
-    }
-    unset($p);
+require_once __DIR__ . '/store.php';
+$CATALOG = site_catalog(LANG);
+$PRODUCTS = []; // mọi sản phẩm đang hiện, theo mã
+foreach ($CATALOG['categories'] as $cat) {
+    $PRODUCTS += array_column($cat['products'], null, 'slug');
 }
-unset($cid, $cat, $slug, $i);
+unset($cat);
 $USES = require __DIR__ . '/../data/ung-dung.php';
 
+// Thông tin liên hệ sửa trong trang quản trị được ưu tiên hơn config.php
+$CONFIG['company'] = array_replace($CONFIG['company'], store()['company']);
+$CONFIG['notify_email'] = $CONFIG['company']['notify_email'] ?? $CONFIG['notify_email'];
 $C = $CONFIG['company'];
 if (LANG === 'en') {
     foreach (['address', 'working_hours'] as $k) {
@@ -63,7 +56,7 @@ require_once __DIR__ . '/parts.php';
 /** Chọn chuỗi theo ngôn ngữ hiện tại: tr('Tiếng Việt', 'English') */
 function tr(string $vi, string $en): string
 {
-    return LANG === 'en' ? $en : $vi;
+    return ($GLOBALS['TR_LANG'] ?? LANG) === 'en' ? $en : $vi; // TR_LANG: xem base_catalog()
 }
 
 /**
@@ -147,6 +140,7 @@ function robot_list(): array
     global $CATALOG;
     $nums = function (string $s): array {
         $s = preg_replace('/\(.*$/', '', $s);
+        $s = preg_replace(['/(?<=\d)[.,](?=\d{3}\s*mm)/', '/(?<=\d),(?=\d)/'], ['', '.'], $s); // "1.300 mm", "0,5 kg"
         preg_match_all('/\d+(?:\.\d+)?/', $s, $m);
         $g = (bool)preg_match('/\d\s*g\b/', $s);
         return array_map(fn($n) => $g ? $n / 1000 : (float)$n, $m[0]);
