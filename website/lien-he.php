@@ -98,7 +98,7 @@ require __DIR__ . '/includes/header.php';
         <?php if ($C['phone']): ?><li><?= icon('phone') ?><div><strong><?= e(tr('Điện thoại', 'Phone')) ?></strong><span><?= e($C['phone']) ?></span></div></li><?php endif; ?>
         <?php if ($C['email']): ?><li><?= icon('mail') ?><div><strong>Email</strong><a href="mailto:<?= e($C['email']) ?>"><?= e($C['email']) ?></a></div></li><?php endif; ?>
         <?php if ($C['facebook']): ?><li><?= icon('facebook') ?><div><strong>Facebook</strong><a href="<?= e($C['facebook']) ?>" target="_blank" rel="noopener"><?= e(preg_replace('~^https?://(www\.)?~', '', $C['facebook'])) ?></a></div></li><?php endif; ?>
-        <li><?= icon('clock') ?><div><strong><?= e(tr('Giờ làm việc', 'Business hours')) ?></strong><span><?= e($C['working_hours']) ?></span></div></li>
+        <li><?= icon('clock') ?><div><strong><?= e(tr('Giờ làm việc', 'Business hours')) ?></strong><span><?= str_replace(' | ', '<br>', e($C['working_hours'])) ?></span></div></li>
       </ul>
       <?php if ($C['map_embed']): ?>
         <div class="map"><iframe src="<?= e($C['map_embed']) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="<?= e(tr('Bản đồ', 'Map')) ?>"></iframe></div>

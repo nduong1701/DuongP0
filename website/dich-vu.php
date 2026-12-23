@@ -42,7 +42,6 @@ $steps = LANG === 'en' ? [
 <section class="section section-alt">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow"><?= e(tr('Quy trình', 'Process')) ?></span>
       <h2><?= e(tr('Quy trình làm việc', 'How We Work')) ?></h2>
     </div>
     <ol class="steps">

@@ -71,7 +71,7 @@ require __DIR__ . '/includes/header.php';
       </div>
       <a class="more" href="<?= e(url('san-pham.php')) ?>"><?= e(tr('Tất cả ', 'All ') . count($PRODUCTS) . tr(' sản phẩm', ' products')) ?> <?= icon('arrow', 'icon sm') ?></a>
     </div>
-    <div class="card-grid">
+    <div class="brand-grid">
       <?php foreach ($brands as $gid => $g): ?>
         <article class="brand-card">
           <a class="brand-photo" href="<?= e(url('san-pham.php?hang=' . $gid)) ?>" aria-label="<?= e($g['title']) ?>"><img src="<?= e(asset('assets/img/products/' . $g['image'])) ?>" width="480" height="360" loading="lazy" alt=""></a>
@@ -80,7 +80,7 @@ require __DIR__ . '/includes/header.php';
             <p><?= e($g['intro']) ?></p>
             <ul>
               <?php foreach (group_cats($gid) as $slug => $cat): ?>
-                <li><a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>"><?= icon($cat['icon'], 'icon sm') ?><?= e($cat['name']) ?></a></li>
+                <li><a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>"><?= icon($cat['icon'], 'icon sm') ?><?= e($cat['name']) ?><small><?= count($cat['products']) ?></small></a></li>
               <?php endforeach; ?>
             </ul>
             <a class="more" href="<?= e(url('san-pham.php?hang=' . $gid)) ?>"><?= e(tr('Xem tất cả', 'View all')) ?> <?= icon('arrow', 'icon sm') ?></a>
@@ -135,7 +135,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <section class="section section-alt">
-  <div class="container split">
+  <div class="container split split-home">
     <div>
       <span class="eyebrow"><?= e(tr('Về chúng tôi', 'About us')) ?></span>
       <h2><?= e(tr('Đối tác cung ứng cho nhà máy và xưởng gia công', 'A supply partner for factories and machine shops')) ?></h2>

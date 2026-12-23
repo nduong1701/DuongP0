@@ -52,7 +52,7 @@ $lineup = $activeGroup && is_file(__DIR__ . '/' . $lineup) ? $lineup : '';
           <summary><?= e($g['name']) ?><small><?= $count($gid) ?></small></summary>
           <a href="<?= e(url('san-pham.php?hang=' . $gid)) ?>" class="<?= $activeGroup === $gid && !$active ? 'active' : '' ?>"><?= e(tr('Tất cả ', 'All ') . $g['name']) ?></a>
           <?php foreach (group_cats($gid) as $slug => $cat): ?>
-            <a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>" class="<?= $active === $slug ? 'active' : '' ?>"><?= icon($cat['icon'], 'icon sm') ?><?= e($cat['name']) ?><small><?= count($cat['products']) ?></small></a>
+            <a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>" class="<?= $active === $slug ? 'active' : '' ?>"><?= e($cat['name']) ?><small><?= count($cat['products']) ?></small></a>
           <?php endforeach; ?>
         </details>
       <?php endforeach; ?>
