@@ -24,4 +24,4 @@ CREATE TABLE IF NOT EXISTS quote_requests (
 -- NÂNG CẤP: nếu đã import bản cũ (chưa có song ngữ), chạy thêm lệnh sau:
 -- ALTER TABLE quote_requests ADD COLUMN lang CHAR(2) NOT NULL DEFAULT 'vi' AFTER message;
 
--- Bảng tài khoản và nhật ký quản trị (admin_users, admin_log) tự được tạo khi mở trang /admin lần đầu.
+-- Các bảng của trang quản trị (admin_users, admin_log, admin_settings, quotes) tự được tạo khi mở /admin lần đầu.

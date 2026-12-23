@@ -38,33 +38,34 @@ function admin_db(): ?PDO
             return false;
         }
     };
+    $tables = [
+        'admin_users' => 'id ID, username VARCHAR(30) NOT NULL UNIQUE, full_name VARCHAR(120) NOT NULL, password_hash VARCHAR(255) NOT NULL,
+            role VARCHAR(10) NOT NULL, active TINYINT NOT NULL DEFAULT 1, must_change TINYINT NOT NULL DEFAULT 1,
+            created_at DATETIME NOT NULL, last_login DATETIME NULL',
+        'admin_log' => "id ID, created_at DATETIME NOT NULL, username VARCHAR(30) NOT NULL, ip VARCHAR(45) NOT NULL,
+            action VARCHAR(20) NOT NULL, detail VARCHAR(255) NOT NULL DEFAULT ''",
+        'admin_settings' => 'name VARCHAR(40) NOT NULL PRIMARY KEY, value TEXT NOT NULL',
+        // Báo giá gửi khách; items là danh sách sản phẩm dạng JSON
+        'quotes' => 'id ID, number VARCHAR(20) NOT NULL UNIQUE, request_id INT NULL, created_by INT NOT NULL,
+            lang CHAR(2) NOT NULL, currency CHAR(3) NOT NULL, rate VARCHAR(20) NOT NULL, quote_date DATE NOT NULL, valid_until DATE NOT NULL,
+            department VARCHAR(120) NOT NULL, customer VARCHAR(200) NOT NULL, address VARCHAR(255) NOT NULL, tax_code VARCHAR(30) NOT NULL,
+            contact VARCHAR(255) NOT NULL, items MEDIUMTEXT NOT NULL, terms TEXT NOT NULL, warranty TEXT NOT NULL,
+            created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL',
+    ];
     try {
         $sqlite = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite';
-        $id  = $sqlite ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'INT NOT NULL AUTO_INCREMENT PRIMARY KEY';
-        $end = $sqlite ? ')' : ', INDEX idx_log (action, created_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
         if (!$has('SELECT assigned_to FROM quote_requests LIMIT 1')) {
             $pdo->exec('ALTER TABLE quote_requests ADD COLUMN assigned_to INT NULL');
         }
-        if (!$has('SELECT 1 FROM admin_users LIMIT 1')) {
-            $pdo->exec("CREATE TABLE admin_users (
-                id $id,
-                username VARCHAR(30) NOT NULL UNIQUE,
-                full_name VARCHAR(120) NOT NULL,
-                password_hash VARCHAR(255) NOT NULL,
-                role VARCHAR(10) NOT NULL,
-                active TINYINT NOT NULL DEFAULT 1,
-                must_change TINYINT NOT NULL DEFAULT 1,
-                created_at DATETIME NOT NULL,
-                last_login DATETIME NULL" . str_replace(', INDEX idx_log (action, created_at)', '', $end));
-        }
-        if (!$has('SELECT 1 FROM admin_log LIMIT 1')) {
-            $pdo->exec("CREATE TABLE admin_log (
-                id $id,
-                created_at DATETIME NOT NULL,
-                username VARCHAR(30) NOT NULL,
-                ip VARCHAR(45) NOT NULL,
-                action VARCHAR(20) NOT NULL,
-                detail VARCHAR(255) NOT NULL DEFAULT ''$end");
+        foreach ($tables as $table => $cols) {
+            if ($has("SELECT 1 FROM $table LIMIT 1")) {
+                continue;
+            }
+            $cols = str_replace('id ID,', 'id ' . ($sqlite ? 'INTEGER PRIMARY KEY AUTOINCREMENT,' : 'INT NOT NULL AUTO_INCREMENT PRIMARY KEY,'), $cols);
+            $pdo->exec("CREATE TABLE $table ($cols)" . ($sqlite ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'));
+            if ($table === 'admin_log') {
+                $pdo->exec('CREATE INDEX idx_log ON admin_log (action, created_at)');
+            }
         }
         return $pdo;
     } catch (PDOException $ex) {
@@ -80,7 +81,7 @@ function admin_query(PDO $pdo, string $sql, array $args = []): PDOStatement
     return $st;
 }
 
-/** Ghi nhật ký: 'login', 'login_fail', 'request' (yêu cầu báo giá), 'account' (tài khoản) */
+/** Ghi nhật ký: 'login', 'login_fail', 'request' (yêu cầu báo giá), 'quote' (báo giá), 'account' (tài khoản) */
 function admin_log(PDO $pdo, string $username, string $action, string $detail = ''): void
 {
     admin_query($pdo, 'INSERT INTO admin_log (created_at, username, ip, action, detail) VALUES (?, ?, ?, ?, ?)',
@@ -317,7 +318,8 @@ function admin_new_password(): string
       <label>Nhập lại mật khẩu mới<input type="password" name="again" minlength="' . MIN_PASSWORD . '" required autocomplete="new-password"></label>';
 }
 
-function admin_head(string $title): void
+/** $css: file CSS riêng của trang, trong assets/css */
+function admin_head(string $title, string $css = ''): void
 {
     ?><!DOCTYPE html>
 <html lang="vi">
@@ -327,6 +329,8 @@ function admin_head(string $title): void
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> – R&amp;Y VINA</title>
 <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
+<?php if ($css): ?><link rel="stylesheet" href="<?= e(asset('assets/css/' . $css)) ?>">
+<?php endif; ?>
 <link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
 </head>
 <body class="admin-body">
@@ -357,12 +361,18 @@ function admin_card(string $title, string $error, string $fields): never
 /** Thanh trên cùng của trang quản trị */
 function admin_bar(array $me, string $current): void
 {
+    $links = ['requests' => ['index.php', 'Yêu cầu báo giá'], 'quotes' => ['bao-gia.php', 'Báo giá']];
+    if ($me['role'] === 'owner') {
+        $links['template'] = ['mau-bao-gia.php', 'Mẫu báo giá'];
+    }
+    $links['accounts'] = ['tai-khoan.php', 'Tài khoản'];
     ?>
   <header class="admin-bar">
     <nav>
       <strong>R&amp;Y VINA</strong>
-      <a href="index.php"<?= $current === 'requests' ? ' aria-current="page"' : '' ?>>Yêu cầu báo giá</a>
-      <a href="tai-khoan.php"<?= $current === 'accounts' ? ' aria-current="page"' : '' ?>>Tài khoản</a>
+      <?php foreach ($links as $key => [$href, $label]): ?>
+      <a href="<?= e($href) ?>"<?= $current === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+      <?php endforeach; ?>
     </nav>
     <span><?= e($me['full_name']) ?> (<?= e(ROLES[$me['role']] ?? $me['role']) ?>) · <a href="../index.php" target="_blank">Xem website</a> · <a href="?logout=1">Đăng xuất</a></span>
   </header>

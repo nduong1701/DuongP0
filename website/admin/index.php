@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'
         admin_log($pdo, $me['username'], 'request', "Yêu cầu #$id: giao cho " . $people[(int)$who]['full_name']);
     } elseif ($row && isset($_POST['delete']) && $isOwner) {
         admin_query($pdo, 'DELETE FROM quote_requests WHERE id = ?', [$id]);
+        admin_query($pdo, 'UPDATE quotes SET request_id = NULL WHERE request_id = ?', [$id]);
         admin_log($pdo, $me['username'], 'request', "Xoá yêu cầu #$id");
     }
     admin_redirect('index.php' . ($filter ? '?status=' . $filter : ''));
@@ -66,6 +67,11 @@ if (isset($_GET['export'])) {
     exit;
 }
 
+$quotes = [];
+foreach (admin_query($pdo, 'SELECT id, number, request_id FROM quotes WHERE request_id IS NOT NULL ORDER BY id') as $q) {
+    $quotes[(int)$q['request_id']][] = $q;
+}
+
 admin_head('Yêu cầu báo giá');
 admin_bar($me, 'requests');
 ?>
@@ -83,7 +89,7 @@ admin_bar($me, 'requests');
       <?php else: ?>
         <div class="table-wrap">
           <table class="admin-table">
-            <thead><tr><th>#</th><th>Ngày</th><th>Khách hàng</th><th>Liên hệ</th><th>Sản phẩm</th><th>Nội dung</th><th>Trạng thái</th><th>Phụ trách</th><?php if ($isOwner): ?><th></th><?php endif; ?></tr></thead>
+            <thead><tr><th>#</th><th>Ngày</th><th>Khách hàng</th><th>Liên hệ</th><th>Sản phẩm</th><th>Nội dung</th><th>Trạng thái</th><th>Phụ trách</th><th>Báo giá</th><?php if ($isOwner): ?><th></th><?php endif; ?></tr></thead>
             <tbody>
             <?php foreach ($rows as $r): ?>
               <tr>
@@ -111,6 +117,10 @@ admin_bar($me, 'requests');
                       <?php endforeach; ?>
                     </select>
                   </form>
+                </td>
+                <td class="quote-links">
+                  <?php foreach ($quotes[(int)$r['id']] ?? [] as $q): ?><a href="bao-gia-in.php?id=<?= (int)$q['id'] ?>"><?= e($q['number']) ?></a><?php endforeach; ?>
+                  <a href="bao-gia-sua.php?request=<?= (int)$r['id'] ?>">+ Lập báo giá</a>
                 </td>
                 <?php if ($isOwner): ?>
                 <td>

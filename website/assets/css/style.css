@@ -450,6 +450,8 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); bord
 .link-danger, .link-btn { background: none; border: 0; padding: 0; color: #c0392b; cursor: pointer; font: inherit; white-space: nowrap; }
 .link-btn { color: var(--blue); }
 .row-actions { display: flex; gap: 16px; }
+.row-actions a { white-space: nowrap; }
+.quote-links a { display: block; white-space: nowrap; }
 .is-locked td { color: var(--muted); background: var(--bg-alt); }
 .is-fail td { color: #a12a21; }
 .admin-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: start; margin: 32px 0; }
