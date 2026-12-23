@@ -16,10 +16,10 @@ require __DIR__ . '/includes/header.php';
   <div class="container split">
     <div>
       <span class="eyebrow"><?= e(tr('Câu chuyện của chúng tôi', 'Our story')) ?></span>
-      <h2><?= e(tr('Cung ứng dụng cụ – đồng hành cùng sản xuất', 'Supplying tools – supporting production')) ?></h2>
+      <h2><?= e(tr('Robot, thị giác máy và dụng cụ cho sản xuất', 'Robots, vision and tools for production')) ?></h2>
       <p><?= e(tr(
-          $C['name_vi'] . ' được thành lập ngày ' . $C['founded'] . ', trụ sở tại Hà Nội. Là doanh nghiệp có vốn đầu tư nước ngoài, công ty hoạt động trong lĩnh vực thương mại tổng hợp với trọng tâm là nhập khẩu và phân phối dụng cụ cắt gọt kim loại, đồ gá và vật tư phục vụ ngành gia công cơ khí.',
-          $C['name_en'] . ' was established on ' . $C['founded'] . ' and is headquartered in Hanoi, Vietnam. As a foreign-invested trading company, we focus on importing and distributing metal cutting tools, workholding and supplies for the metalworking industry.'
+          $C['name_vi'] . ' được thành lập ngày ' . $C['founded'] . ', trụ sở tại Hà Nội. Là doanh nghiệp có vốn đầu tư nước ngoài, công ty hoạt động trong lĩnh vực thương mại tổng hợp với trọng tâm là robot Dobot và FAIRINO, camera thông minh và máy đọc mã SmartMore, cùng dụng cụ cắt gọt kim loại và đồ gá cho ngành gia công cơ khí.',
+          $C['name_en'] . ' was established on ' . $C['founded'] . ' and is headquartered in Hanoi, Vietnam. As a foreign-invested trading company, we focus on Dobot and FAIRINO robots, SmartMore smart cameras and code readers, and metal cutting tools and workholding.'
       )) ?></p>
       <p><?= tr(
           'Chúng tôi hiểu rằng mỗi phút dừng máy đều là chi phí. Vì vậy, R&amp;Y VINA tập trung vào ba giá trị: <strong>đúng sản phẩm</strong>, <strong>đúng tiến độ</strong> và <strong>hỗ trợ kỹ thuật tận nơi</strong>.',
@@ -45,11 +45,11 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="value-grid">
       <div class="value"><span class="feature-icon"><?= icon('globe') ?></span><h3><?= e(tr('Tầm nhìn', 'Vision')) ?></h3>
-        <p><?= e(tr('Trở thành nhà cung cấp dụng cụ cắt gọt và giải pháp gia công được các nhà máy tại miền Bắc Việt Nam tin chọn.',
-                    'To be the cutting tool and machining solutions supplier of choice for factories in Northern Vietnam.')) ?></p></div>
+        <p><?= e(tr('Trở thành nhà cung cấp robot, thị giác máy và dụng cụ gia công được các nhà máy tại miền Bắc Việt Nam tin chọn.',
+                    'To be the robot, machine vision and machining tool supplier of choice for factories in Northern Vietnam.')) ?></p></div>
       <div class="value"><span class="feature-icon"><?= icon('gear') ?></span><h3><?= e(tr('Sứ mệnh', 'Mission')) ?></h3>
-        <p><?= e(tr('Giúp khách hàng nâng cao năng suất, giảm chi phí dụng cụ thông qua sản phẩm chất lượng và tư vấn kỹ thuật chuyên sâu.',
-                    'To help customers raise productivity and lower tooling costs through quality products and expert technical advice.')) ?></p></div>
+        <p><?= e(tr('Giúp khách hàng nâng cao năng suất, giảm chi phí sản xuất thông qua sản phẩm chất lượng và tư vấn kỹ thuật chuyên sâu.',
+                    'To help customers raise productivity and lower production costs through quality products and expert technical advice.')) ?></p></div>
       <div class="value"><span class="feature-icon"><?= icon('shield') ?></span><h3><?= e(tr('Giá trị cốt lõi', 'Core Values')) ?></h3>
         <p><?= e(tr('Chính trực – Chuyên nghiệp – Tận tâm – Cam kết lâu dài với khách hàng và đối tác.',
                     'Integrity – Professionalism – Dedication – Long-term commitment to customers and partners.')) ?></p></div>

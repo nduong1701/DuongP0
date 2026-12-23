@@ -13,7 +13,7 @@
   var search = document.getElementById('product-search');
   if (search) {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
-    var groups = Array.prototype.slice.call(document.querySelectorAll('.product-group'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.product-group, .product-brand'));
     var empty = document.querySelector('.no-result');
     var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); };
     cards.forEach(function (c) { c._s = norm(c.getAttribute('data-search') || ''); });

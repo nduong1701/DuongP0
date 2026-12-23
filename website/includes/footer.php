@@ -7,15 +7,18 @@
         <small>Industrial Tools<br>&amp; Solutions</small>
       </div>
       <p class="footer-about"><?= e(tr(
-          $C['name_vi'] . ' (' . $C['name_en'] . ') – nhập khẩu và phân phối dụng cụ cắt gọt, đồ gá và vật tư cho ngành gia công cơ khí.',
-          $C['name_en'] . ' – importer and distributor of cutting tools, workholding and supplies for the metalworking industry.'
+          $C['name_vi'] . ' (' . $C['name_en'] . ') – nhập khẩu và phân phối robot, thiết bị thị giác máy và dụng cụ gia công cơ khí.',
+          $C['name_en'] . ' – importer and distributor of robots, machine vision and machining tools.'
       )) ?></p>
       <p class="muted-light"><?= e(tr('Mã số thuế', 'Tax code')) ?>: <?= e($C['tax_code']) ?> – <?= e(tr('cấp ngày', 'issued')) ?> <?= e($C['founded']) ?></p>
     </div>
     <div>
       <h4><?= e(tr('Sản phẩm', 'Products')) ?></h4>
       <ul>
-        <?php foreach ($CATALOG['categories'] as $slug => $cat): ?>
+        <?php foreach ($CATALOG['groups'] as $gid => $g): if ($g['brand']): ?>
+          <li><a href="<?= e(url('san-pham.php?hang=' . $gid)) ?>"><strong><?= e($g['title']) ?></strong></a></li>
+        <?php endif; endforeach; ?>
+        <?php foreach (group_cats('dung-cu') as $slug => $cat): ?>
           <li><a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>"><?= e($cat['name']) ?></a></li>
         <?php endforeach; ?>
       </ul>

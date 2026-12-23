@@ -2,8 +2,8 @@
 /** @var array $C */
 $pageTitle = $pageTitle ?? $C['short'];
 $pageDesc  = $pageDesc ?? tr(
-    $C['name_vi'] . ' – nhập khẩu và phân phối dụng cụ cắt gọt, đồ gá và vật tư công nghiệp tại Hà Nội.',
-    $C['name_en'] . ' – importer and distributor of cutting tools, workholding and industrial supplies in Hanoi, Vietnam.'
+    $C['name_vi'] . ' – nhập khẩu và phân phối robot Dobot, FAIRINO, thiết bị thị giác SmartMore và dụng cụ gia công tại Hà Nội.',
+    $C['name_en'] . ' – importer and distributor of Dobot and FAIRINO robots, SmartMore vision and machining tools in Hanoi, Vietnam.'
 );
 $current   = $current ?? '';
 $nav = [

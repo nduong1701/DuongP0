@@ -128,7 +128,7 @@ require __DIR__ . '/includes/header.php';
           <label>Email<input type="email" name="email" maxlength="190" autocomplete="email" value="<?= e($old['email']) ?>"></label>
         </div>
         <div class="form-row">
-          <label><?= e(tr('Sản phẩm / mã dao', 'Product / part number')) ?>
+          <label><?= e(tr('Sản phẩm / mã hàng', 'Product / part number')) ?>
             <input type="text" name="product" list="product-list" maxlength="255" value="<?= e($old['product']) ?>">
             <datalist id="product-list">
               <?php foreach ($CATALOG['categories'] as $cat): foreach ($cat['products'] as $p): ?>
@@ -138,7 +138,7 @@ require __DIR__ . '/includes/header.php';
           </label>
           <label><?= e(tr('Số lượng', 'Quantity')) ?><input type="text" name="quantity" maxlength="100" value="<?= e($old['quantity']) ?>"></label>
         </div>
-        <label><?= e(tr('Nội dung chi tiết', 'Details')) ?><textarea name="message" rows="5" maxlength="3000" placeholder="<?= e(tr('Vật liệu gia công, loại máy, kích thước, yêu cầu kỹ thuật…', 'Workpiece material, machine type, dimensions, technical requirements…')) ?>"><?= e($old['message']) ?></textarea></label>
+        <label><?= e(tr('Nội dung chi tiết', 'Details')) ?><textarea name="message" rows="5" maxlength="3000" placeholder="<?= e(tr('Công đoạn cần làm, tải trọng, tầm với, vật liệu, kích thước…', 'Process, payload, reach, material, dimensions…')) ?>"><?= e($old['message']) ?></textarea></label>
         <button type="submit" class="btn btn-accent btn-block"><?= e(tr('Gửi yêu cầu báo giá', 'Send Quote Request')) ?> <?= icon('arrow', 'icon sm') ?></button>
       </form>
     </div>

@@ -4,11 +4,25 @@
  * --------------------------------------------------------------
  * English version of data/catalog.php. Keep the same category slugs
  * (dao-phay, mui-khoan…) so category links work in both languages.
+ * Dobot, FAIRINO and SmartMore products live in data/hang-chinh.php (both languages).
  * Edit products, brands and specs to match what the company actually sells.
  */
 
 return [
-    'categories' => [
+    // Top-level groups, shown in this order. 'brand' => true marks the main brands.
+    'groups' => [
+        'dobot'     => ['name' => 'Dobot', 'title' => 'Dobot Robots', 'brand' => true, 'image' => 'dobot-cr10a.webp',
+                        'intro' => 'Industrial cobots from 3 to 30 kg, desktop, education and AI robots.'],
+        'fairino'   => ['name' => 'FAIRINO', 'title' => 'FAIRINO Robots', 'brand' => true, 'image' => 'fairino-fr5.webp',
+                        'intro' => 'FR series 6-axis cobots, 3 – 30 kg payload, reach up to 1,900 mm.'],
+        'smartmore' => ['name' => 'SmartMore', 'title' => 'SmartMore Machine Vision', 'brand' => true, 'image' => 'smartmore-vn4000.webp',
+                        'intro' => 'Smart cameras, barcode / QR readers and AI inspection software.'],
+        'dung-cu'   => ['name' => 'Machining Tools', 'title' => 'Machining Tools', 'brand' => false,
+                        'intro' => 'End mills, drills, taps, turning tools, tool holders and measuring tools.'],
+    ],
+
+    // Categories without a 'group' belong to 'dung-cu' (machining tools)
+    'categories' => (require __DIR__ . '/hang-chinh.php') + [
         'dao-phay' => [
             'name'  => 'End Mills',
             'icon'  => 'endmill',
@@ -90,13 +104,13 @@ return [
     ],
 
     'services' => [
-        ['icon' => 'globe',  'title' => 'Import & Distribution', 'text' => 'Direct import of cutting tools, workholding and industrial supplies with reliable supply to factories.'],
-        ['icon' => 'gear',   'title' => 'Machining Consulting', 'text' => 'Selecting the right tool, cutting data and coating for your material to extend tool life and cut cycle time.'],
+        ['icon' => 'globe',  'title' => 'Import & Distribution', 'text' => 'Import and distribution of robots, machine vision, cutting tools and workholding with reliable supply to factories.'],
+        ['icon' => 'gear',   'title' => 'Technical Consulting', 'text' => 'Robots chosen by payload and reach, cameras and code readers by application, cutting tools and data by material.'],
         ['icon' => 'truck',  'title' => 'Fast Delivery', 'text' => 'Delivery to factories in Hanoi and industrial zones across Northern Vietnam.'],
         ['icon' => 'shield', 'title' => 'Genuine Products', 'text' => 'Products with clear origin, full import documentation and VAT invoices.'],
     ],
 
     'industries' => [
-        'Precision machining', 'Electronic components', 'Automotive & motorcycle', 'Mold & die', 'Machine building', 'Industrial equipment',
+        'Precision machining', 'Electronic components', 'Automotive & motorcycle', 'Mold & die', 'Machine building', 'Industrial equipment', 'Packaging & logistics', 'Education & vocational training',
     ],
 ];

@@ -29,6 +29,10 @@ if (!defined('IN_ADMIN')) {
 define('LANG', $lang);
 
 $CATALOG = require __DIR__ . '/../data/' . (LANG === 'en' ? 'catalog.en.php' : 'catalog.php');
+foreach ($CATALOG['categories'] as $slug => $cat) {
+    $CATALOG['categories'][$slug]['group'] = $cat['group'] ?? 'dung-cu';
+}
+unset($slug, $cat);
 
 $C = $CONFIG['company'];
 if (LANG === 'en') {
@@ -82,6 +86,13 @@ function current_url_for(string $l): string
     unset($q['lang']);
     $q['lang'] = $l;
     return basename($_SERVER['SCRIPT_NAME'] ?? 'index.php') . '?' . http_build_query($q);
+}
+
+/** Các danh mục thuộc một nhóm hãng (dobot, fairino, smartmore, dung-cu) */
+function group_cats(string $group): array
+{
+    global $CATALOG;
+    return array_filter($CATALOG['categories'], fn($c) => $c['group'] === $group);
 }
 
 /** Escape output */
