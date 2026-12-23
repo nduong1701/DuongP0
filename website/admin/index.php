@@ -64,12 +64,12 @@ if ($pdo) {
         header('Content-Disposition: attachment; filename="yeu-cau-bao-gia-' . date('Ymd') . '.csv"');
         $out = fopen('php://output', 'w');
         fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, ['ID', 'Ngày', 'Họ tên', 'Công ty', 'Điện thoại', 'Email', 'Sản phẩm', 'Số lượng', 'Nội dung', 'Trạng thái']);
+        fputcsv($out, ['ID', 'Ngày', 'Họ tên', 'Công ty', 'Điện thoại', 'Email', 'Sản phẩm', 'Số lượng', 'Nội dung', 'Ngôn ngữ', 'Trạng thái']);
         foreach ($rows as $r) {
             // Chặn CSV/formula injection khi mở bằng Excel
-            $safe = array_map(fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : $v, [
+            $safe = array_map(fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) && !preg_match('/^\+[0-9\s().-]+$/', (string)$v) ? "'" . $v : $v, [
                 $r['id'], $r['created_at'], $r['full_name'], $r['company'], $r['phone'], $r['email'],
-                $r['product'], $r['quantity'], $r['message'], $statuses[$r['status']] ?? $r['status'],
+                $r['product'], $r['quantity'], $r['message'], strtoupper($r['lang'] ?? 'vi'), $statuses[$r['status']] ?? $r['status'],
             ]);
             fputcsv($out, $safe);
         }
@@ -129,7 +129,7 @@ $defaultPw = password_verify('RyVina@2026', $adm['password_hash']);
               <tr>
                 <td><?= (int)$r['id'] ?></td>
                 <td><?= e($r['created_at']) ?></td>
-                <td><strong><?= e($r['full_name']) ?></strong><br><small><?= e($r['company']) ?></small></td>
+                <td><strong><?= e($r['full_name']) ?></strong> <span class="lang-badge lang-<?= e($r['lang'] ?? 'vi') ?>"><?= e(strtoupper($r['lang'] ?? 'vi')) ?></span><br><small><?= e($r['company']) ?></small></td>
                 <td><a href="tel:<?= e($r['phone']) ?>"><?= e($r['phone']) ?></a><br><small><?= e($r['email']) ?></small></td>
                 <td><?= e($r['product']) ?><?php if ($r['quantity']): ?><br><small>SL: <?= e($r['quantity']) ?></small><?php endif; ?></td>
                 <td class="msg"><?= nl2br(e($r['message'])) ?></td>

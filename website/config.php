@@ -20,6 +20,7 @@ return [
         // Địa chỉ theo đăng ký thuế – nên đối chiếu lại (tên phường có thể
         // đã thay đổi sau sắp xếp đơn vị hành chính 2025)
         'address'   => "Phòng 0907, Tòa C2 D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội",
+        'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Cau Giay, Hanoi, Vietnam",
 
         // [CẬP NHẬT] thông tin liên hệ
         'hotline'   => '',            // ví dụ: '0912 345 678'
@@ -28,6 +29,7 @@ return [
         'zalo'      => '',            // số Zalo, ví dụ: '0912345678'
         'facebook'  => 'https://www.facebook.com/rnyvina',
         'working_hours' => 'Thứ 2 – Thứ 6: 8:00 – 17:30 | Thứ 7: 8:00 – 12:00', // [CẬP NHẬT]
+        'working_hours_en' => 'Mon – Fri: 8:00 – 17:30 | Sat: 8:00 – 12:00',
 
         // Nhúng Google Maps: Google Maps → Chia sẻ → Nhúng bản đồ → copy src
         'map_embed' => 'https://maps.google.com/maps?q=119%20Tr%E1%BA%A7n%20Duy%20H%C6%B0ng%2C%20C%E1%BA%A7u%20Gi%E1%BA%A5y%2C%20H%C3%A0%20N%E1%BB%99i&output=embed',

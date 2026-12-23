@@ -239,6 +239,17 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); bo
 .status-new { border-color: var(--accent) !important; } .status-quoted { border-color: #1bb35a !important; }
 .link-danger { background: none; border: 0; color: #c0392b; cursor: pointer; font: inherit; }
 
+/* Language switch */
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-left: 8px; }
+.lang-switch a { padding: 5px 10px !important; font-size: .8rem; font-weight: 700; color: var(--muted) !important; border-radius: 0 !important; box-shadow: none !important; }
+.lang-switch a + a { border-left: 1px solid var(--line); }
+.lang-switch a.active { background: var(--navy); color: #fff !important; }
+.lang-switch a:not(.active):hover { background: var(--bg-alt); color: var(--navy) !important; }
+.lang-mobile { display: none; }
+.lang-badge { display: inline-block; font-size: .68rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--bg-alt); color: var(--muted); vertical-align: middle; }
+.lang-badge.lang-en { background: #e6efff; color: #1d4e89; }
+
 /* Responsive */
 @media (max-width: 1024px) {
   .card-grid, .product-grid { grid-template-columns: repeat(2, 1fr); }
@@ -249,6 +260,8 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); bo
 }
 @media (max-width: 860px) {
   .nav-toggle { display: block; }
+  .lang-mobile { display: inline-flex; }
+  .lang-desktop { display: none; }
   .main-nav { position: absolute; top: 74px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 12px 16px 20px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; }
   .main-nav.open { display: flex; }
   .main-nav a.active { box-shadow: none; }
