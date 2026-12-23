@@ -47,10 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $saved = false;
         if ($pdo = db()) {
             try {
-                $st = $pdo->prepare('INSERT INTO quote_requests (full_name, company, phone, email, product, quantity, message, lang, ip)
-                                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $st = $pdo->prepare('INSERT INTO quote_requests (full_name, company, phone, email, product, quantity, message, lang, ip, created_at)
+                                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
                 $saved = $st->execute([$old['full_name'], $old['company'], $old['phone'], $old['email'],
-                                       $old['product'], $old['quantity'], $old['message'], LANG, $_SERVER['REMOTE_ADDR'] ?? '']);
+                                       $old['product'], $old['quantity'], $old['message'], LANG, $_SERVER['REMOTE_ADDR'] ?? '', date('Y-m-d H:i:s')]);
             } catch (PDOException $ex) {
                 error_log('Saving quote request failed: ' . $ex->getMessage());
             }

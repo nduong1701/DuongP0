@@ -445,7 +445,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); bord
 .admin-table th, .admin-table td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .admin-table th { background: var(--bg-alt); font-size: .8rem; text-transform: uppercase; color: var(--muted); }
 .admin-table .msg { max-width: 280px; }
-.admin-table select { padding: 6px 8px; font-size: .85rem; }
+.admin-table select { padding: 6px 8px; font-size: .85rem; width: auto; max-width: 200px; }
 .status-new { border-color: var(--blue) !important; } .status-quoted { border-color: #1bb35a !important; }
 .link-danger, .link-btn { background: none; border: 0; padding: 0; color: #c0392b; cursor: pointer; font: inherit; white-space: nowrap; }
 .link-btn { color: var(--blue); }
