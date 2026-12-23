@@ -142,7 +142,7 @@ admin_bar($me, 'accounts');
         <label>Họ tên<input type="text" name="full_name" maxlength="120" value="<?= e(input_str($_POST, 'full_name')) ?>" required autocomplete="off"></label>
         <label>Tên đăng nhập<input type="text" name="username" pattern="<?= e(USERNAME_PATTERN) ?>" title="<?= e(USERNAME_HELP) ?>" value="<?= e(input_str($_POST, 'username')) ?>" required autocapitalize="none" autocomplete="off"></label>
         <label>Quyền<select name="role">
-          <option value="staff">Nhân viên: xử lý yêu cầu, lập báo giá</option>
+          <option value="staff">Nhân viên: xử lý yêu cầu, lập báo giá, sửa sản phẩm</option>
           <option value="owner"<?= $error && input_str($_POST, 'role') === 'owner' ? ' selected' : '' ?>>Quản trị chính: thêm quyền xoá yêu cầu, quản lý tài khoản</option>
         </select></label>
         <button class="btn btn-primary btn-block" name="form" value="create">Thêm tài khoản</button>

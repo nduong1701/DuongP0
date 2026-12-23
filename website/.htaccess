@@ -3,7 +3,7 @@ AddDefaultCharset UTF-8
 DirectoryIndex index.php
 
 # Chặn truy cập trực tiếp file cấu hình, CSDL, mã nguồn nội bộ
-<FilesMatch "^(config\.php|database\.sql|README\.md|\.git.*)$">
+<FilesMatch "^(config\.php|database\.sql|README\.md|\.git.*|\.ht.*)$">
     Require all denied
 </FilesMatch>
 RedirectMatch 403 ^.*/(includes|data)/.*$
@@ -24,3 +24,6 @@ RedirectMatch 403 ^.*/(includes|data)/.*$
     ExpiresByType text/css "access plus 7 days"
     ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
+
+# Thư mục ảnh và file tĩnh không bao giờ chạy mã PHP
+RedirectMatch 403 (?i)^.*/assets/.*\.(php\d*|phtml|phar)(/.*)?$

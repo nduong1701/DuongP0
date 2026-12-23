@@ -38,7 +38,7 @@ $area = function (string $k, string $label, int $rows, string $hint = '') use ($
 $line = function (string $k, string $label) use ($set): void {
     echo '<label>' . e($label) . '<input type="text" name="' . $k . '" value="' . e($set[$k]) . '" maxlength="200"></label>';
 };
-admin_head('Mẫu báo giá', 'bao-gia.css');
+admin_head('Mẫu báo giá', 'quan-ly.css');
 admin_bar($me, 'template');
 ?>
   <main class="container admin-main">
@@ -49,7 +49,7 @@ admin_bar($me, 'template');
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
       <section class="q-card">
         <h2>Thông tin công ty</h2>
-        <p class="muted">Tên, địa chỉ và mã số thuế lấy từ <code>config.php</code>: <?= e($c['name_vi']) ?>, <?= e($c['address']) ?>, MST <?= e($c['tax_code']) ?>.</p>
+        <p class="muted">Địa chỉ sửa ở mục <a href="cong-ty.php">Công ty</a>. Đang in: <?= e($c['name_vi']) ?>, <?= e($c['address']) ?>, MST <?= e($c['tax_code']) ?>.</p>
         <div class="q-grid q-half"><?php $line('phone', 'Điện thoại'); $line('email', 'Email');
           $area('bank_vnd', 'Tài khoản nhận VND', 3, 'VD: Số tài khoản: … – Ngân hàng: …');
           $area('bank_fx', 'Tài khoản nhận ngoại tệ', 3, 'In trên báo giá ngoại tệ. Để trống thì dùng tài khoản VND.'); ?></div>

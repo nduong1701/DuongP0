@@ -81,7 +81,7 @@ function admin_query(PDO $pdo, string $sql, array $args = []): PDOStatement
     return $st;
 }
 
-/** Ghi nhật ký: 'login', 'login_fail', 'request' (yêu cầu báo giá), 'quote' (báo giá), 'account' (tài khoản) */
+/** Ghi nhật ký: 'login', 'login_fail', 'request' (yêu cầu báo giá), 'quote' (báo giá), 'product' (sản phẩm, thông tin công ty), 'account' (tài khoản) */
 function admin_log(PDO $pdo, string $username, string $action, string $detail = ''): void
 {
     admin_query($pdo, 'INSERT INTO admin_log (created_at, username, ip, action, detail) VALUES (?, ?, ?, ?, ?)',
@@ -361,9 +361,10 @@ function admin_card(string $title, string $error, string $fields): never
 /** Thanh trên cùng của trang quản trị */
 function admin_bar(array $me, string $current): void
 {
-    $links = ['requests' => ['index.php', 'Yêu cầu báo giá'], 'quotes' => ['bao-gia.php', 'Báo giá']];
+    $links = ['requests' => ['index.php', 'Yêu cầu báo giá'], 'quotes' => ['bao-gia.php', 'Báo giá'], 'products' => ['san-pham.php', 'Sản phẩm']];
     if ($me['role'] === 'owner') {
         $links['template'] = ['mau-bao-gia.php', 'Mẫu báo giá'];
+        $links['company'] = ['cong-ty.php', 'Công ty'];
     }
     $links['accounts'] = ['tai-khoan.php', 'Tài khoản'];
     ?>

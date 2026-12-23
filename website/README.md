@@ -9,6 +9,7 @@ Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 010818
 - **Trang Ứng dụng** (`ung-dung.php`): chọn thiết bị theo công đoạn, và **bảng chọn robot** theo tải trọng, tầm với, hãng.
 - **Form yêu cầu báo giá**: kiểm tra dữ liệu, chống spam (CSRF token, honeypot, giới hạn tần suất), lưu vào MySQL, tuỳ chọn gửi email thông báo.
 - **Trang quản trị** `/admin`: xem yêu cầu báo giá, đổi trạng thái (Mới / Đang xử lý / Đã báo giá / Đã đóng), giao người phụ trách, xoá, xuất Excel (CSV).
+- **Quản lý sản phẩm** ngay trong trang quản trị: thêm, sửa, ẩn, xếp thứ tự, tải ảnh lên, nhập tiếng Việt và tiếng Anh; sửa điện thoại, email, Zalo.
 - **Lập báo giá** ngay trong trang quản trị: điền sẵn từ yêu cầu của khách, 11 loại tiền, tiếng Việt hoặc tiếng Anh, in ra PDF khổ A4 theo màu logo.
 - **Mỗi người một tài khoản quản trị**: hai mức quyền, khoá tài khoản khi nghỉ việc, nhật ký ai đã làm gì, chặn dò mật khẩu.
 - **Song ngữ Việt – Anh**: nút chuyển VI | EN trên header, ghi nhớ lựa chọn; thẻ hreflang cho SEO; yêu cầu báo giá ghi lại ngôn ngữ khách dùng (nhãn EN trong trang quản trị).
@@ -36,7 +37,9 @@ Vào **/admin → Tài khoản**.
 | Xem yêu cầu báo giá, đổi trạng thái, giao người phụ trách, xuất Excel | ✓ | ✓ |
 | Đổi mật khẩu của mình | ✓ | ✓ |
 | Lập, xem, in báo giá; sửa báo giá của mình | ✓ | ✓ |
+| Thêm, sửa, ẩn, xếp thứ tự sản phẩm | ✓ | ✓ |
 | Xoá yêu cầu và báo giá, sửa mọi báo giá, sửa Mẫu báo giá | | ✓ |
+| Xoá hẳn sản phẩm tự thêm, sửa thông tin công ty | | ✓ |
 | Thêm người, đổi quyền, khoá / mở khoá, đặt lại mật khẩu, xem nhật ký | | ✓ |
 
 - **Thêm người**: nhập họ tên, tên đăng nhập, quyền. Website tạo một mật khẩu tạm và chỉ hiện một lần; người dùng phải tự đặt mật khẩu mới khi đăng nhập lần đầu.
@@ -44,6 +47,20 @@ Vào **/admin → Tài khoản**.
 - **Quên mật khẩu**: quản trị chính bấm **Đặt lại mật khẩu**. Nên có ít nhất hai quản trị chính. Nếu chỉ có một và người đó quên: tạo mã tại `http://localhost/ryvina/admin/hash.php`, rồi dán vào cột `password_hash` của tài khoản đó trong bảng `admin_users` (phpMyAdmin).
 - Nhập sai 5 lần thì tài khoản đó bị chặn 10 phút trên mạng đang dùng.
 - Các bảng `admin_users`, `admin_log`, `admin_settings`, `quotes` tự được tạo khi mở `/admin` lần đầu, kể cả khi nâng cấp từ bản cũ; các yêu cầu báo giá đã có vẫn giữ nguyên.
+
+## Quản lý sản phẩm
+Vào **/admin → Sản phẩm**. Bấm Lưu là website đổi ngay, không cần sửa mã.
+
+- **Thêm**: bấm **+ Thêm sản phẩm**, hoặc **Nhân bản** một mẫu gần giống rồi sửa cho nhanh. Cần tối thiểu tên và danh mục.
+- **Ảnh**: JPG, PNG hoặc WebP, nên có nền trắng hoặc trong suốt và rộng từ 960 trở lên. Trình duyệt tự thu nhỏ trước khi gửi.
+- **Thông số**: ba dòng đầu hiện trên thẻ sản phẩm. Các tên quen thuộc (Tải trọng, Tầm với, Đường kính…) tự có tiếng Anh; ô tiếng Anh để trống thì dùng chữ mờ trong ô.
+- **Tiếng Anh** để trống thì trang tiếng Anh hiện tên và mô tả tiếng Việt.
+- **Ngừng bán**: bấm **Ẩn**, khi cần thì **Hiện** lại. Sản phẩm có sẵn không xoá được, chỉ ẩn; sửa nhầm thì bấm **Lấy lại bản gốc**.
+- **Địa chỉ trang** của sản phẩm mới đặt theo tên lúc tạo và giữ nguyên khi đổi tên, để đường dẫn đã gửi khách không bị hỏng.
+- Ba ảnh lớn trên banner trang chủ là ảnh riêng, đổi trong `index.php` và `assets/img/banner/`.
+- **Điện thoại, email, Zalo, địa chỉ, bản đồ**: quản trị chính sửa ở mục **Công ty**.
+
+**Sao lưu**: nội dung đã sửa nằm ở `data/website.json`, ảnh tải lên ở `assets/img/products/tai-len/` và `assets/img/products/lg/tai-len/`. Hãy chép các mục này cùng với CSDL. Khi cập nhật mã, chép đè file mới lên, **không xoá thư mục cũ**. Hai thư mục `data/` và `assets/img/products/` phải cho phép ghi.
 
 ## Báo giá
 Vào **/admin → Báo giá → Lập báo giá mới**, hoặc bấm **+ Lập báo giá** ở một yêu cầu của khách để điền sẵn thông tin.
@@ -64,6 +81,7 @@ Vào **/admin → Báo giá → Lập báo giá mới**, hoặc bấm **+ Lập 
 - Đã cài bản cũ (chưa song ngữ)? Chạy lệnh nâng cấp CSDL ở cuối `database.sql`.
 
 ## Chỉnh sửa nội dung
+Sản phẩm và thông tin liên hệ nên sửa trong trang quản trị (xem **Quản lý sản phẩm**). Sản phẩm đã sửa ở đó được ưu tiên hơn các file dưới đây.
 
 | Muốn sửa | File |
 |---|---|
@@ -92,9 +110,9 @@ Gợi ý yêu cầu cho Claude (extension VS Code), mở thư mục `C:\xampp\ht
 
 ## Thông tin cần công ty xác nhận trước khi đưa lên mạng
 Website được dựng từ thông tin đăng ký doanh nghiệp công khai (tên, MST, ngày thành lập, người đại diện, địa chỉ) và dữ liệu hải quan cho thấy công ty nhập khẩu dụng cụ cắt gọt kim loại. Các phần sau là **nội dung mẫu**, cần sửa theo thực tế:
-- Số điện thoại, email, Zalo (đang để trống – tự ẩn khỏi giao diện).
+- Số điện thoại, email, Zalo (đang để trống – tự ẩn khỏi giao diện): nhập ở **/admin → Công ty**.
 - Danh sách dụng cụ gia công và thông số trong `data/catalog.php` và `data/catalog.en.php`.
-- Robot và thiết bị thị giác trong `data/hang-chinh.php`: thông số lấy từ tài liệu công khai của Dobot, FAIRINO, SmartMore (12/2026). Xoá các mẫu công ty không bán.
+- Robot và thiết bị thị giác trong `data/hang-chinh.php`: thông số lấy từ tài liệu công khai của Dobot, FAIRINO, SmartMore (12/2026). Ẩn các mẫu công ty không bán.
 - **Ảnh sản phẩm, ảnh ứng dụng và ảnh trên banner** thuộc về Dobot, FAIRINO và SmartMore: xác nhận với từng hãng rằng công ty được dùng ảnh trên website.
 - Ảnh **Dobot CR16AL** lấy đúng từ trang của Dobot nhưng thân robot in chữ "CR10A": nên xin Dobot ảnh đúng mẫu.
 - Thiết bị gợi ý cho từng ứng dụng trong `data/ung-dung.php`: kỹ sư của công ty nên xem lại.
@@ -106,6 +124,6 @@ Website được dựng từ thông tin đăng ký doanh nghiệp công khai (t�
 1. Mua hosting PHP 8.x + MySQL và tên miền (vd. `ryvina.vn`).
 2. Upload toàn bộ thư mục qua File Manager/FTP, tạo CSDL và import `database.sql`, sửa `db` trong `config.php`.
 3. **Đổi mật khẩu lần đầu trước khi upload**: trên máy XAMPP mở `http://localhost/ryvina/admin/hash.php`, nhập mật khẩu mới, chép mã vào `'password_hash'` trong `config.php`. Mật khẩu mặc định bị từ chối khi website chạy trên mạng. Không đưa `config.php` này lên GitHub.
-4. Cài SSL (Let's Encrypt), **xoá `admin/hash.php`**, đặt `notify_email` để nhận email báo giá.
+4. Cài SSL (Let's Encrypt), **xoá `admin/hash.php`**, nhập email nhận yêu cầu báo giá ở **/admin → Công ty**.
 5. Mở `/admin` ngay, đăng nhập bằng `admin` và mật khẩu ở bước 3, tạo tài khoản riêng rồi thêm mọi người.
 6. File `.htaccess` đã chặn truy cập trực tiếp `config.php`, `database.sql`, thư mục `includes/` và `data/`.

@@ -22,7 +22,7 @@ return [
         'address'   => "Phòng 0907, Tòa C2 D'Capitale, 119 Trần Duy Hưng, Phường Yên Hòa, Hà Nội",
         'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Yen Hoa Ward, Hanoi, Vietnam",
 
-        // [CẬP NHẬT] thông tin liên hệ
+        // Thông tin liên hệ: nên nhập ở mục Công ty trong trang quản trị, phần nhập ở đó được ưu tiên hơn file này
         'hotline'   => '',            // ví dụ: '0912 345 678'
         'phone'     => '',            // ví dụ: '024 xxxx xxxx'
         'email'     => '',            // ví dụ: 'sales@ryvina.vn'

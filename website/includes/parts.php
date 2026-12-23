@@ -70,7 +70,7 @@ function product_card(array $p): void
     $cat = $CATALOG['categories'][$p['cat']];
     $group = $CATALOG['groups'][$cat['group']];
     $img = product_img($p);
-    $search = $p['name'] . ' ' . $cat['name'] . ' ' . $p['desc'] . ' ' . implode(' ', $p['specs']);
+    $search = $p['name'] . ' ' . $cat['name'] . ' ' . $p['desc'] . ' ' . implode(' ', array_slice($p['specs'], 0, 5));
     ?>
     <article class="product-card" data-search="<?= e(mb_strtolower($search)) ?>">
       <div class="product-thumb<?= $img || $group['brand'] ? ' has-img' : '' ?>">
