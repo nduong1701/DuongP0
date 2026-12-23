@@ -28,8 +28,8 @@ return [
         'email'     => '',            // ví dụ: 'sales@ryvina.vn'
         'zalo'      => '',            // số Zalo, ví dụ: '0912345678'
         'facebook'  => 'https://www.facebook.com/rnyvina',
-        'working_hours' => 'Thứ 2 – Thứ 6: 8:00 – 17:00',
-        'working_hours_en' => 'Mon – Fri: 8:00 – 17:00',
+        'working_hours' => 'Thứ 2 – Thứ 6: 8:00 – 17:00 | Thứ 7: 8:00 – 12:00',
+        'working_hours_en' => 'Mon – Fri: 8:00 – 17:00 | Sat: 8:00 – 12:00',
 
         // Nhúng Google Maps: Google Maps → Chia sẻ → Nhúng bản đồ → copy src
         'map_embed' => 'https://maps.google.com/maps?q=119%20Tr%E1%BA%A7n%20Duy%20H%C6%B0ng%2C%20C%E1%BA%A7u%20Gi%E1%BA%A5y%2C%20H%C3%A0%20N%E1%BB%99i&output=embed',

@@ -535,6 +535,9 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); bord
   .cta-robot { right: 24px; }
   .cta-copy { max-width: 62%; }
 }
+@media (max-width: 920px) {
+  .topbar .topbar-right { display: none; } /* giờ làm việc vẫn có ở chân trang */
+}
 @media (max-width: 860px) {
   .brand-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(3, 1fr); }
@@ -550,7 +553,6 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); bord
   .filter-box[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
   .filter-box[open] > summary { margin-bottom: 10px; }
   .value-grid { grid-template-columns: 1fr; }
-  .topbar-right { display: none; }
   .has-lineup .container { min-height: 0; padding-right: 16px; }
   .has-lineup { padding-bottom: 24px; }
   .lineup { position: static; display: block; width: 100%; max-width: 480px; height: auto; margin: 20px auto 0; }

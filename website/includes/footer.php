@@ -47,7 +47,7 @@
         <li><?= icon('pin', 'icon sm') ?><span><?= e($C['address']) ?></span></li>
         <?php if ($C['hotline']): ?><li><?= icon('phone', 'icon sm') ?><a href="tel:<?= e(preg_replace('/\s+/', '', $C['hotline'])) ?>"><?= e($C['hotline']) ?></a></li><?php endif; ?>
         <?php if ($C['email']): ?><li><?= icon('mail', 'icon sm') ?><a href="mailto:<?= e($C['email']) ?>"><?= e($C['email']) ?></a></li><?php endif; ?>
-        <?php if ($C['working_hours']): ?><li><?= icon('clock', 'icon sm') ?><span><?= e($C['working_hours']) ?></span></li><?php endif; ?>
+        <?php if ($C['working_hours']): ?><li><?= icon('clock', 'icon sm') ?><span><?= str_replace(' | ', '<br>', e($C['working_hours'])) ?></span></li><?php endif; ?>
         <?php if ($C['facebook']): ?><li><?= icon('facebook', 'icon sm') ?><a href="<?= e($C['facebook']) ?>" target="_blank" rel="noopener"><?= e(tr('Trang Facebook', 'Facebook page')) ?></a></li><?php endif; ?>
       </ul>
     </div>
