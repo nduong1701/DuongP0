@@ -97,13 +97,14 @@ $defaultPw = password_verify('RyVina@2026', $adm['password_hash']);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Quản trị – R&amp;Y VINA</title>
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
+<link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
 </head>
 <body class="admin-body">
 <?php if (empty($_SESSION['admin'])): ?>
   <div class="login-wrap">
     <form method="post" class="form-card login-card">
-      <div class="brand"><span class="brand-mark">R<span>&amp;</span>Y</span><span class="brand-text"><strong>Quản trị website</strong><small>R&amp;Y VINA</small></span></div>
+      <div class="brand"><img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA"><small>Quản trị<br>website</small></div>
       <?php if ($loginError): ?><div class="alert alert-error"><?= e($loginError) ?></div><?php endif; ?>
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
       <label>Tên đăng nhập<input type="text" name="username" required autofocus autocomplete="username"></label>

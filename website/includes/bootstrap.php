@@ -149,6 +149,12 @@ function base_url(string $path = ''): string
     return $depth . ltrim($path, '/');
 }
 
+/** Link tới file tĩnh kèm phiên bản, để trình duyệt tải lại ngay khi file thay đổi */
+function asset(string $path): string
+{
+    return base_url($path) . '?v=' . (int)@filemtime(__DIR__ . '/../' . $path);
+}
+
 function years_in_business(): int
 {
     global $C;

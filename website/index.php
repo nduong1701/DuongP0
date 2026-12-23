@@ -29,7 +29,7 @@ require __DIR__ . '/includes/header.php';
         <?php foreach (['endmill', 'drill', 'tap', 'insert', 'holder', 'caliper'] as $i => $ic): ?>
           <span class="tool-node n<?= $i ?>"><?= icon($ic) ?></span>
         <?php endforeach; ?>
-        <span class="tool-core">R<span>&amp;</span>Y</span>
+        <span class="tool-core"><img src="<?= e(asset('assets/img/logo-mark.png')) ?>" alt=""></span>
       </div>
     </div>
   </div>

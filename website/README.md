@@ -37,6 +37,7 @@ Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 010818
 |---|---|
 | Tên, địa chỉ, SĐT, email, Zalo, giờ làm việc, bản đồ | `config.php` |
 | Danh mục sản phẩm, sản phẩm, thông số, dịch vụ, ngành phục vụ | `data/catalog.php` (tiếng Việt), `data/catalog.en.php` (tiếng Anh) |
+| Logo, icon trình duyệt | `assets/img/` (`logo.png`, `logo-mark.png`, `favicon.png`, `apple-touch-icon.png`) |
 | Màu sắc, font, bố cục | `assets/css/style.css` (biến màu ở đầu file) |
 | Header / menu / footer | `includes/header.php`, `includes/footer.php` |
 | Nội dung từng trang | `index.php`, `gioi-thieu.php`, `san-pham.php`, `dich-vu.php`, `lien-he.php` |
@@ -54,7 +55,6 @@ Website được dựng từ thông tin đăng ký doanh nghiệp công khai (t�
 - Bản dịch tiếng Anh: nên nhờ người thạo tiếng Anh kỹ thuật duyệt lại trước khi chạy chính thức.
 - Tầm nhìn / sứ mệnh / quy trình dịch vụ, các con số trên trang chủ ("24h phản hồi"…).
 - Địa chỉ: đối chiếu lại tên phường sau sắp xếp đơn vị hành chính 2025.
-- Logo: hiện dùng logo chữ "R&Y" tạm – thay bằng logo thật của công ty.
 
 ## Đưa lên hosting
 1. Mua hosting PHP 8.x + MySQL và tên miền (vd. `ryvina.vn`).

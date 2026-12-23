@@ -16,7 +16,8 @@ if ($local && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_PO
 }
 ?><!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Tạo mật khẩu quản trị</title><link rel="stylesheet" href="../assets/css/style.css"></head>
+<meta name="robots" content="noindex"><title>Tạo mật khẩu quản trị</title><link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
+<link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>"></head>
 <body class="admin-body"><div class="login-wrap"><div class="form-card login-card">
 <h2>Tạo mật khẩu quản trị</h2>
 <?php if (!$local): ?>
