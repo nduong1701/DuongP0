@@ -31,9 +31,9 @@ $nav = [
 <link rel="alternate" hreflang="<?= $l ?>" href="<?= e(abs_url(current_url_for($l))) ?>">
 <?php endforeach; ?>
 <link rel="alternate" hreflang="x-default" href="<?= e(abs_url(current_url_for('vi'))) ?>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<?php foreach (LANG === 'en' ? ['latin'] : ['latin', 'vietnamese'] as $f): ?>
+<link rel="preload" as="font" type="font/woff2" href="<?= e(base_url('assets/fonts/plex-' . $f . '.woff2')) ?>" crossorigin>
+<?php endforeach; ?>
 <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
 <link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
 <link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>">
