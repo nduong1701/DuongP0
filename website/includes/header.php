@@ -31,8 +31,9 @@ $nav = [
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(base_url('assets/css/style.css')) ?>">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b2545'/><text x='16' y='21' font-size='12' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23f26b1d'>R&amp;Y</text></svg>">
+<link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
+<link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
+<link rel="apple-touch-icon" href="<?= e(asset('assets/img/apple-touch-icon.png')) ?>">
 <script type="application/ld+json">
 <?= json_encode(array_filter([
     '@context' => 'https://schema.org',
@@ -61,8 +62,8 @@ $nav = [
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="<?= e(url('index.php')) ?>" aria-label="<?= e($C['short']) ?> – <?= e(tr('Trang chủ', 'Home')) ?>">
-      <span class="brand-mark">R<span>&amp;</span>Y</span>
-      <span class="brand-text"><strong>R&amp;Y VINA</strong><small>Industrial Tools &amp; Solutions</small></span>
+      <img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA">
+      <small>Industrial Tools<br>&amp; Solutions</small>
     </a>
     <div class="header-actions">
       <div class="lang-switch lang-mobile" role="group" aria-label="<?= e(tr('Ngôn ngữ', 'Language')) ?>">

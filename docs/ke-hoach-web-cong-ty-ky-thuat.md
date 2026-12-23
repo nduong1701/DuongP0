@@ -19,7 +19,7 @@
 4. (Tuỳ chọn) Virtual host `ryvina.local` trong `httpd-vhosts.conf` + dòng `127.0.0.1 ryvina.local` trong file `hosts`.
 5. Cài VS Code, Git, Node.js LTS, Composer; thêm `C:\xampp\php` và `C:\xampp\mysql\bin` vào PATH.
 6. VS Code → Extensions → **Claude Code** → đăng nhập → mở thư mục dự án.
-7. Tạo `CLAUDE.md` ở thư mục gốc mô tả: môi trường, cấu trúc thư mục, màu thương hiệu (navy `#0B2545`, cam `#F26B1D`), font Be Vietnam Pro, quy tắc bảo mật (escape output, prepared statement, CSRF), commit sau mỗi tính năng.
+7. Tạo `CLAUDE.md` ở thư mục gốc mô tả: môi trường, cấu trúc thư mục, màu thương hiệu (lấy từ logo: xanh dương `#1FA9CE`, xanh lá `#6EAE23`; nền tối `#0A3544`), font Be Vietnam Pro, quy tắc bảo mật (escape output, prepared statement, CSRF), commit sau mỗi tính năng.
 
 ## 3. Sitemap
 - Trang chủ · Giới thiệu (về chúng tôi, năng lực, chứng chỉ) · Sản phẩm (danh mục, chi tiết + thông số + datasheet + nút báo giá) · Dịch vụ · Dự án tiêu biểu · Tin tức – kiến thức kỹ thuật · Tuyển dụng · Tài liệu tải về · Liên hệ / Yêu cầu báo giá.

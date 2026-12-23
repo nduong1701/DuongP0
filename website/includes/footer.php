@@ -3,8 +3,8 @@
   <div class="container footer-grid">
     <div>
       <div class="brand brand-light">
-        <span class="brand-mark">R<span>&amp;</span>Y</span>
-        <span class="brand-text"><strong>R&amp;Y VINA</strong><small>Industrial Tools &amp; Solutions</small></span>
+        <img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA">
+        <small>Industrial Tools<br>&amp; Solutions</small>
       </div>
       <p class="footer-about"><?= e(tr(
           $C['name_vi'] . ' (' . $C['name_en'] . ') – nhập khẩu và phân phối dụng cụ cắt gọt, đồ gá và vật tư cho ngành gia công cơ khí.',
@@ -50,6 +50,6 @@
   <?php if ($C['facebook']): ?><a class="fc fb" href="<?= e($C['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('facebook') ?></a><?php endif; ?>
   <a class="fc quote" href="<?= e(url('lien-he.php#bao-gia')) ?>" aria-label="<?= e(tr('Yêu cầu báo giá', 'Request a quote')) ?>"><?= icon('doc') ?></a>
 </div>
-<script src="<?= e(base_url('assets/js/main.js')) ?>"></script>
+<script src="<?= e(asset('assets/js/main.js')) ?>"></script>
 </body>
 </html>
