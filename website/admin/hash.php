@@ -8,8 +8,8 @@ require __DIR__ . '/../includes/bootstrap.php';
 
 $local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
 $hash = '';
-if ($local && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check($_POST['csrf'] ?? null)) {
-    $pw = (string)($_POST['password'] ?? '');
+if ($local && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'))) {
+    $pw = input_str($_POST, 'password');
     if (strlen($pw) >= 10) {
         $hash = password_hash($pw, PASSWORD_DEFAULT);
     }

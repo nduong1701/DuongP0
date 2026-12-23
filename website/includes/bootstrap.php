@@ -90,6 +90,13 @@ function e(?string $s): string
     return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/** Lấy chuỗi từ $_GET/$_POST; trả về '' nếu thiếu hoặc bị gửi dạng mảng (vd. ten[]=x) */
+function input_str(array $src, string $key): string
+{
+    $v = $src[$key] ?? '';
+    return is_string($v) ? $v : '';
+}
+
 /** CSRF token */
 function csrf_token(): string
 {
@@ -99,9 +106,9 @@ function csrf_token(): string
     return $_SESSION['csrf'];
 }
 
-function csrf_check(?string $token): bool
+function csrf_check(string $token): bool
 {
-    return is_string($token) && !empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token);
+    return !empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $token);
 }
 
 /** Kết nối CSDL (PDO). Trả về null nếu không kết nối được. */

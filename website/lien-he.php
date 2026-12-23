@@ -10,10 +10,10 @@ $old = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($old as $k => $_) {
-        $old[$k] = trim((string)($_POST[$k] ?? ''));
+        $old[$k] = trim(input_str($_POST, $k));
     }
 
-    if (!csrf_check($_POST['csrf'] ?? null)) {
+    if (!csrf_check(input_str($_POST, 'csrf'))) {
         $errors[] = tr('Phiên làm việc đã hết hạn, vui lòng gửi lại.', 'Your session has expired, please submit again.');
     }
     // Honeypot chống bot: trường ẩn phải để trống
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($old['message']) > 3000) {
         $errors[] = tr('Nội dung tối đa 3000 ký tự.', 'Message must be 3000 characters or fewer.');
     }
-    foreach (['company' => 200, 'product' => 255, 'quantity' => 100] as $k => $max) {
+    foreach (['company' => 200, 'email' => 190, 'product' => 255, 'quantity' => 100] as $k => $max) {
         if (mb_strlen($old[$k]) > $max) {
             $errors[] = tr('Trường thông tin quá dài.', 'A field is too long.');
             break;
@@ -44,15 +44,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
-        $pdo = db();
-        if (!$pdo) {
+        $saved = false;
+        if ($pdo = db()) {
+            try {
+                $st = $pdo->prepare('INSERT INTO quote_requests (full_name, company, phone, email, product, quantity, message, lang, ip)
+                                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+                $saved = $st->execute([$old['full_name'], $old['company'], $old['phone'], $old['email'],
+                                       $old['product'], $old['quantity'], $old['message'], LANG, $_SERVER['REMOTE_ADDR'] ?? '']);
+            } catch (PDOException $ex) {
+                error_log('Saving quote request failed: ' . $ex->getMessage());
+            }
+        }
+        if (!$saved) {
             $errors[] = tr('Hệ thống tạm thời không lưu được yêu cầu. Vui lòng liên hệ trực tiếp qua điện thoại hoặc email.',
                            'We could not save your request right now. Please contact us directly by phone or email.');
         } else {
-            $st = $pdo->prepare('INSERT INTO quote_requests (full_name, company, phone, email, product, quantity, message, lang, ip)
-                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-            $st->execute([$old['full_name'], $old['company'], $old['phone'], $old['email'],
-                          $old['product'], $old['quantity'], $old['message'], LANG, $_SERVER['REMOTE_ADDR'] ?? '']);
             $_SESSION['last_quote'] = time();
 
             if ($CONFIG['notify_email']) {

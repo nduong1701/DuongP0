@@ -17,10 +17,10 @@ if (empty($_SESSION['admin']) && $_SERVER['REQUEST_METHOD'] === 'POST' && isset(
     $_SESSION['login_fail'] = array_filter($_SESSION['login_fail'] ?? [], fn($t) => $t > time() - 600);
     if (count($_SESSION['login_fail']) >= 5) {
         $loginError = 'Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau 10 phút.';
-    } elseif (!csrf_check($_POST['csrf'] ?? null)) {
+    } elseif (!csrf_check(input_str($_POST, 'csrf'))) {
         $loginError = 'Phiên đã hết hạn, vui lòng thử lại.';
-    } elseif (hash_equals($adm['username'], (string)($_POST['username'] ?? ''))
-              && password_verify((string)($_POST['password'] ?? ''), $adm['password_hash'])) {
+    } elseif (hash_equals($adm['username'], input_str($_POST, 'username'))
+              && password_verify(input_str($_POST, 'password'), $adm['password_hash'])) {
         session_regenerate_id(true);
         $_SESSION['admin'] = true;
         $_SESSION['login_fail'] = [];
@@ -34,20 +34,33 @@ if (empty($_SESSION['admin']) && $_SERVER['REQUEST_METHOD'] === 'POST' && isset(
 
 $statuses = ['new' => 'Mới', 'processing' => 'Đang xử lý', 'quoted' => 'Đã báo giá', 'closed' => 'Đã đóng'];
 $pdo = !empty($_SESSION['admin']) ? db() : null;
+if ($pdo) {
+    try {
+        $pdo->query('SELECT 1 FROM quote_requests LIMIT 1');
+    } catch (PDOException $ex) {
+        // Có CSDL nhưng chưa import bảng → hiện hướng dẫn thay vì lỗi kỹ thuật
+        error_log('quote_requests unavailable: ' . $ex->getMessage());
+        $pdo = null;
+    }
+}
+$filter = input_str($_GET, 'status');
+if (!isset($statuses[$filter])) {
+    $filter = '';
+}
 
 // Cập nhật trạng thái / xoá
-if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check($_POST['csrf'] ?? null)) {
+if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'))) {
     $id = (int)($_POST['id'] ?? 0);
-    if (isset($_POST['status'], $statuses[$_POST['status']])) {
-        $pdo->prepare('UPDATE quote_requests SET status = ? WHERE id = ?')->execute([$_POST['status'], $id]);
+    $newStatus = input_str($_POST, 'status');
+    if (isset($statuses[$newStatus])) {
+        $pdo->prepare('UPDATE quote_requests SET status = ? WHERE id = ?')->execute([$newStatus, $id]);
     } elseif (isset($_POST['delete'])) {
         $pdo->prepare('DELETE FROM quote_requests WHERE id = ?')->execute([$id]);
     }
-    header('Location: index.php' . (isset($_GET['status']) ? '?status=' . urlencode($_GET['status']) : ''));
+    header('Location: index.php' . ($filter ? '?status=' . $filter : ''));
     exit;
 }
 
-$filter = isset($_GET['status'], $statuses[$_GET['status']]) ? $_GET['status'] : '';
 $rows = [];
 if ($pdo) {
     if ($filter) {
