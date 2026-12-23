@@ -26,8 +26,10 @@
     <div>
       <h4><?= e(tr('Liên kết', 'Links')) ?></h4>
       <ul>
-        <li><a href="<?= e(url('gioi-thieu.php')) ?>"><?= e(tr('Giới thiệu', 'About us')) ?></a></li>
+        <li><a href="<?= e(url('ung-dung.php')) ?>"><?= e(tr('Ứng dụng', 'Applications')) ?></a></li>
+        <li><a href="<?= e(url('ung-dung.php#chon-robot')) ?>"><?= e(tr('Chọn robot theo tải trọng', 'Pick a robot by payload')) ?></a></li>
         <li><a href="<?= e(url('dich-vu.php')) ?>"><?= e(tr('Dịch vụ', 'Services')) ?></a></li>
+        <li><a href="<?= e(url('gioi-thieu.php')) ?>"><?= e(tr('Giới thiệu', 'About us')) ?></a></li>
         <li><a href="<?= e(url('lien-he.php#bao-gia')) ?>"><?= e(tr('Yêu cầu báo giá', 'Request a quote')) ?></a></li>
         <li><a href="<?= e(url('lien-he.php')) ?>"><?= e(tr('Liên hệ', 'Contact')) ?></a></li>
       </ul>
@@ -47,12 +49,13 @@
   </div>
 </footer>
 
-<div class="float-contact">
+<nav class="float-contact" aria-label="<?= e(tr('Liên hệ nhanh', 'Quick contact')) ?>">
+  <a class="fc to-top" href="#top" aria-label="<?= e(tr('Lên đầu trang', 'Back to top')) ?>"><?= icon('up') ?></a>
   <?php if ($C['zalo']): ?><a class="fc zalo" href="https://zalo.me/<?= e(preg_replace('/\D/', '', $C['zalo'])) ?>" target="_blank" rel="noopener" aria-label="<?= e(tr('Chat Zalo', 'Chat on Zalo')) ?>">Zalo</a><?php endif; ?>
   <?php if ($C['hotline']): ?><a class="fc call" href="tel:<?= e(preg_replace('/\s+/', '', $C['hotline'])) ?>" aria-label="<?= e(tr('Gọi hotline', 'Call hotline')) ?>"><?= icon('phone') ?></a><?php endif; ?>
   <?php if ($C['facebook']): ?><a class="fc fb" href="<?= e($C['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('facebook') ?></a><?php endif; ?>
   <a class="fc quote" href="<?= e(url('lien-he.php#bao-gia')) ?>" aria-label="<?= e(tr('Yêu cầu báo giá', 'Request a quote')) ?>"><?= icon('doc') ?></a>
-</div>
+</nav>
 <script src="<?= e(asset('assets/js/main.js')) ?>"></script>
 </body>
 </html>

@@ -27,6 +27,26 @@ function icon(string $name, string $class = 'icon'): string
         'doc'     => '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
         'facebook'=> '<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5a.5.5 0 01.5-.5z"/>',
         'chat'    => '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+        // Ứng dụng
+        'cnc'     => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M16.5 13v3.5M6.5 6.5h.01"/><path d="M6 12.5h7V17H6z"/>',
+        'pallet'  => '<path d="M3 17.5h18M5 17.5V21M12 17.5V21M19 17.5V21"/><path d="M5 10.5h7v7H5zM12 10.5h7v7h-7zM8.5 3.5h7v7h-7z"/>',
+        'weld'    => '<path d="M21 2l-5 5"/><path d="M12.5 7L17 11.5l-3.5 2-3-3z"/><path d="M9 15l-1.5-3M8 16.5H4.5M10.5 14.5L13 16.5"/><path d="M3 20.5h18"/>',
+        'nut'     => '<path d="M12 2.5l8.2 4.7v9.6L12 21.5l-8.2-4.7V7.2z"/><circle cx="12" cy="12" r="4"/>',
+        'polish'  => '<path d="M12 2.5V7M8.5 7h7v4h-7z"/><path d="M5.5 11h13v4h-13z"/><path d="M3 20.5h18M4 17.5h2M18 17.5h2M11 17.5h2"/>',
+        'pick'    => '<path d="M12 2v4.5M6 6.5h12V10H6z"/><path d="M7.5 10v6l2 1.5M16.5 10v6l-2 1.5"/><path d="M10.5 13h3v3h-3z"/><path d="M3 21h18"/>',
+        'glue'    => '<path d="M8.5 2h7v5.5l-2.3 3.5h-2.4L8.5 7.5z"/><path d="M12 13.5c1.4 1.6 2 2.4 2 3.3a2 2 0 01-4 0c0-.9.6-1.7 2-3.3z"/><path d="M4 21.5h16"/>',
+        'inspect' => '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.7 15.7L21 21M7.4 10.6l2.2 2.2 3.9-4.3"/>',
+        'qr'      => '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM21 14v3M17.5 21H21v-1M14 21h.01M6.5 6.5h.01M17.5 6.5h.01M6.5 17.5h.01"/>',
+        'edu'     => '<path d="M1.5 9L12 4l10.5 5L12 14z"/><path d="M6 11.2V16c0 1.6 3 3 6 3s6-1.4 6-3v-4.8M22.5 9v6"/>',
+        // Thông số
+        'weight'  => '<path d="M6.5 9h11l3 11.5h-17z"/><circle cx="12" cy="5.7" r="3"/>',
+        'reach'   => '<path d="M3 5v14M21 5v14M6.5 12h11M9.5 9l-3 3 3 3M14.5 9l3 3-3 3"/>',
+        'target'  => '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
+        'speed'   => '<path d="M4.5 18.5a9.5 9.5 0 1115 0"/><path d="M12 14l4.5-5.5"/><circle cx="12" cy="14" r="1.3"/>',
+        'light'   => '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+        'plug'    => '<path d="M8 2v5M16 2v5M5.5 7h13v3a6.5 6.5 0 01-13 0zM12 16.5V22"/>',
+        'up'      => '<path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/>',
+        'down'    => '<path d="M6 9l6 6 6-6"/>',
     ];
     $p = $paths[$name] ?? $paths['gear'];
     return '<svg class="' . e($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';

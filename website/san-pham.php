@@ -27,26 +27,32 @@ $current = 'san-pham.php';
 require __DIR__ . '/includes/header.php';
 $show = $activeGroup ? [$activeGroup => $groups[$activeGroup]] : $groups;
 $hasBrand = (bool)array_filter($show, fn($g) => $g['brand']);
+$count = fn(string $gid): int => array_sum(array_map(fn($c) => count($c['products']), group_cats($gid)));
+// Ảnh dải sản phẩm của hãng ở đầu trang: assets/img/banner/day-<hãng>.webp
+$lineup = 'assets/img/banner/day-' . $activeGroup . '.webp';
+$lineup = $activeGroup && is_file(__DIR__ . '/' . $lineup) ? $lineup : '';
 ?>
-<section class="page-hero">
+<section class="page-hero<?= $lineup ? ' has-lineup' : '' ?>">
   <div class="container">
     <nav class="breadcrumb"><a href="<?= e(url('index.php')) ?>"><?= e(tr('Trang chủ', 'Home')) ?></a> / <a href="<?= e(url('san-pham.php')) ?>"><?= e(tr('Sản phẩm', 'Products')) ?></a><?php if ($activeGroup): ?> / <a href="<?= e(url('san-pham.php?hang=' . $activeGroup)) ?>"><?= e($groups[$activeGroup]['name']) ?></a><?php endif; ?><?php if ($active): ?> / <span><?= e($cats[$active]['name']) ?></span><?php endif; ?></nav>
     <h1><?= e($heading) ?></h1>
     <p><?= e($intro) ?></p>
+    <?php if ($lineup): ?><img class="lineup" src="<?= e(asset($lineup)) ?>" alt=""><?php endif; ?>
   </div>
 </section>
 
 <section class="section">
   <div class="container product-layout">
     <aside class="filter">
-      <h3><?= e(tr('Danh mục', 'Categories')) ?></h3>
-      <a href="<?= e(url('san-pham.php')) ?>" class="<?= $activeGroup === '' ? 'active' : '' ?>"><?= e(tr('Tất cả sản phẩm', 'All products')) ?></a>
+      <details class="filter-box" open>
+      <summary><h2><?= e(tr('Danh mục', 'Categories')) ?></h2><span><?= e($active ? $cats[$active]['name'] : ($activeGroup ? $groups[$activeGroup]['name'] : tr('Tất cả', 'All'))) ?></span></summary>
+      <a href="<?= e(url('san-pham.php')) ?>" class="<?= $activeGroup === '' ? 'active' : '' ?>"><?= e(tr('Tất cả sản phẩm', 'All products')) ?><small><?= count($PRODUCTS) ?></small></a>
       <?php foreach ($groups as $gid => $g): ?>
-        <details<?= $activeGroup === $gid ? ' open' : '' ?>>
-          <summary><?= e($g['name']) ?></summary>
+        <details class="filter-group"<?= $activeGroup === $gid ? ' open' : '' ?>>
+          <summary><?= e($g['name']) ?><small><?= $count($gid) ?></small></summary>
           <a href="<?= e(url('san-pham.php?hang=' . $gid)) ?>" class="<?= $activeGroup === $gid && !$active ? 'active' : '' ?>"><?= e(tr('Tất cả ', 'All ') . $g['name']) ?></a>
           <?php foreach (group_cats($gid) as $slug => $cat): ?>
-            <a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>" class="<?= $active === $slug ? 'active' : '' ?>"><?= icon($cat['icon'], 'icon sm') ?><?= e($cat['name']) ?></a>
+            <a href="<?= e(url('san-pham.php?danh-muc=' . $slug)) ?>" class="<?= $active === $slug ? 'active' : '' ?>"><?= icon($cat['icon'], 'icon sm') ?><?= e($cat['name']) ?><small><?= count($cat['products']) ?></small></a>
           <?php endforeach; ?>
         </details>
       <?php endforeach; ?>
@@ -54,6 +60,7 @@ $hasBrand = (bool)array_filter($show, fn($g) => $g['brand']);
         <p><?= e(tr('Không tìm thấy sản phẩm cần mua?', "Can't find what you need?")) ?></p>
         <a class="btn btn-accent btn-sm" href="<?= e(url('lien-he.php#bao-gia')) ?>"><?= e(tr('Gửi yêu cầu', 'Send a request')) ?></a>
       </div>
+      </details>
     </aside>
 
     <div>
@@ -67,26 +74,7 @@ $hasBrand = (bool)array_filter($show, fn($g) => $g['brand']);
             <div class="product-group" id="<?= e($slug) ?>">
               <?php if (!$active): ?><h3 class="group-title"><?= icon($cat['icon'], 'icon') ?><?= e($cat['name']) ?></h3><?php endif; ?>
               <div class="product-grid">
-                <?php foreach ($cat['products'] as $p): ?>
-                  <article class="product-card" data-search="<?= e(mb_strtolower($p['name'] . ' ' . $cat['name'] . ' ' . $p['desc'] . ' ' . implode(' ', $p['specs']))) ?>">
-                    <?php if (!empty($p['image'])): ?>
-                      <div class="product-thumb has-img"><img src="<?= e(asset('assets/img/products/' . $p['image'])) ?>" width="480" height="360" loading="lazy" alt="<?= e($p['name']) ?>"></div>
-                    <?php else: ?>
-                      <div class="product-thumb<?= $g['brand'] ? ' has-img' : '' ?>"><?= icon($cat['icon']) ?></div>
-                    <?php endif; ?>
-                    <div class="product-body">
-                      <span class="tag"><?= e($g['brand'] ? $g['name'] : $cat['name']) ?></span>
-                      <h3><?= e($p['name']) ?></h3>
-                      <p><?= e($p['desc']) ?></p>
-                      <table class="spec-table">
-                        <?php foreach ($p['specs'] as $k => $v): ?>
-                          <tr><th><?= e($k) ?></th><td><?= e($v) ?></td></tr>
-                        <?php endforeach; ?>
-                      </table>
-                      <a class="btn btn-primary btn-sm btn-block" href="<?= e(url('lien-he.php?san-pham=' . urlencode($p['name']) . '#bao-gia')) ?>"><?= e(tr('Yêu cầu báo giá', 'Request a Quote')) ?></a>
-                    </div>
-                  </article>
-                <?php endforeach; ?>
+                <?php foreach ($cat['products'] as $p) { product_card($p); } ?>
               </div>
             </div>
           <?php endforeach; ?>

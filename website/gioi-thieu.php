@@ -57,10 +57,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<section class="cta">
-  <div class="container cta-inner">
-    <div><h2><?= e(tr('Hợp tác cùng R&Y VINA', 'Partner with R&Y VINA')) ?></h2><p><?= e(tr('Liên hệ để nhận catalogue và bảng giá mới nhất.', 'Contact us for our latest catalogue and price list.')) ?></p></div>
-    <a class="btn btn-accent btn-lg" href="<?= e(url('lien-he.php')) ?>"><?= e(tr('Liên hệ ngay', 'Contact Us')) ?> <?= icon('arrow', 'icon sm') ?></a>
-  </div>
-</section>
+<?php cta(tr('Hợp tác cùng R&Y VINA', 'Partner with R&Y VINA'),
+          tr('Liên hệ để nhận catalogue và bảng giá mới nhất.', 'Contact us for our latest catalogue and price list.'),
+          tr('Liên hệ ngay', 'Contact Us'), url('lien-he.php')); ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

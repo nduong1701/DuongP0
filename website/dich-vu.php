@@ -53,10 +53,7 @@ $steps = LANG === 'en' ? [
   </div>
 </section>
 
-<section class="cta">
-  <div class="container cta-inner">
-    <div><h2><?= e(tr('Bắt đầu với một yêu cầu', 'Start with a request')) ?></h2><p><?= e(tr('Mô tả bài toán sản xuất của bạn, chúng tôi sẽ đề xuất giải pháp phù hợp.', "Describe your production challenge and we'll propose the right solution.")) ?></p></div>
-    <a class="btn btn-accent btn-lg" href="<?= e(url('lien-he.php#bao-gia')) ?>"><?= e(tr('Gửi yêu cầu', 'Send a Request')) ?> <?= icon('arrow', 'icon sm') ?></a>
-  </div>
-</section>
+<?php cta(tr('Bắt đầu với một yêu cầu', 'Start with a request'),
+          tr('Mô tả bài toán sản xuất của bạn, chúng tôi sẽ đề xuất giải pháp phù hợp.', "Describe your production challenge and we'll propose the right solution."),
+          tr('Gửi yêu cầu', 'Send a Request'), quote_url()); ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>
