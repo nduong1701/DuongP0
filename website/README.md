@@ -8,7 +8,9 @@ Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 010818
 - **Trang chi tiết cho từng sản phẩm** (`chi-tiet.php?sp=…`): ảnh lớn, thông số đầy đủ, ứng dụng phù hợp, thông tin cần gửi khi hỏi giá, sản phẩm liên quan.
 - **Trang Ứng dụng** (`ung-dung.php`): chọn thiết bị theo công đoạn, và **bảng chọn robot** theo tải trọng, tầm với, hãng.
 - **Form yêu cầu báo giá**: kiểm tra dữ liệu, chống spam (CSRF token, honeypot, giới hạn tần suất), lưu vào MySQL, tuỳ chọn gửi email thông báo.
-- **Trang quản trị** `/admin`: xem yêu cầu báo giá, đổi trạng thái (Mới / Đang xử lý / Đã báo giá / Đã đóng), xoá, xuất Excel (CSV).
+- **Trang quản trị** `/admin`: xem yêu cầu báo giá, đổi trạng thái (Mới / Đang xử lý / Đã báo giá / Đã đóng), giao người phụ trách, xoá, xuất Excel (CSV).
+- **Lập báo giá** ngay trong trang quản trị: điền sẵn từ yêu cầu của khách, 11 loại tiền, tiếng Việt hoặc tiếng Anh, in ra PDF khổ A4 theo màu logo.
+- **Mỗi người một tài khoản quản trị**: hai mức quyền, khoá tài khoản khi nghỉ việc, nhật ký ai đã làm gì, chặn dò mật khẩu.
 - **Song ngữ Việt – Anh**: nút chuyển VI | EN trên header, ghi nhớ lựa chọn; thẻ hreflang cho SEO; yêu cầu báo giá ghi lại ngôn ngữ khách dùng (nhãn EN trong trang quản trị).
 - Responsive (điện thoại / máy tính bảng), nút Zalo – Hotline – Facebook nổi, SEO cơ bản (meta, Open Graph, Schema.org Organization).
 
@@ -22,10 +24,37 @@ Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 010818
 4. Mở `config.php`, điền các mục `[CẬP NHẬT]`: hotline, điện thoại, email, Zalo.
    Nếu MySQL của bạn có mật khẩu root, sửa `'pass'` trong mục `db`.
 5. Truy cập **http://localhost/ryvina** để xem website.
-6. Quản trị: **http://localhost/ryvina/admin** – tài khoản `admin` / mật khẩu `RyVina@2026`.
-   **Đổi mật khẩu ngay**: mở `http://localhost/ryvina/admin/hash.php`, nhập mật khẩu mới, copy mã hash và dán vào `'password_hash'` trong `config.php`.
+6. Quản trị: **http://localhost/ryvina/admin** – lần đầu đăng nhập bằng `admin` / `RyVina@2026`, website sẽ yêu cầu bạn tạo tài khoản riêng ngay. Sau đó tài khoản `admin` này không dùng được nữa.
 
 > Chạy thử không cần MySQL: trong `config.php` đặt `'driver' => 'sqlite'` (dữ liệu lưu ở `data/ryvina.sqlite`).
+
+## Tài khoản quản trị
+Vào **/admin → Tài khoản**.
+
+| Việc | Nhân viên | Quản trị chính |
+|---|---|---|
+| Xem yêu cầu báo giá, đổi trạng thái, giao người phụ trách, xuất Excel | ✓ | ✓ |
+| Đổi mật khẩu của mình | ✓ | ✓ |
+| Lập, xem, in báo giá; sửa báo giá của mình | ✓ | ✓ |
+| Xoá yêu cầu và báo giá, sửa mọi báo giá, sửa Mẫu báo giá | | ✓ |
+| Thêm người, đổi quyền, khoá / mở khoá, đặt lại mật khẩu, xem nhật ký | | ✓ |
+
+- **Thêm người**: nhập họ tên, tên đăng nhập, quyền. Website tạo một mật khẩu tạm và chỉ hiện một lần; người dùng phải tự đặt mật khẩu mới khi đăng nhập lần đầu.
+- **Có người nghỉ việc**: bấm **Khoá**, họ bị thoát ra ngay. Tài khoản không bị xoá để nhật ký và tên người phụ trách vẫn còn.
+- **Quên mật khẩu**: quản trị chính bấm **Đặt lại mật khẩu**. Nên có ít nhất hai quản trị chính. Nếu chỉ có một và người đó quên: tạo mã tại `http://localhost/ryvina/admin/hash.php`, rồi dán vào cột `password_hash` của tài khoản đó trong bảng `admin_users` (phpMyAdmin).
+- Nhập sai 5 lần thì tài khoản đó bị chặn 10 phút trên mạng đang dùng.
+- Các bảng `admin_users`, `admin_log`, `admin_settings`, `quotes` tự được tạo khi mở `/admin` lần đầu, kể cả khi nâng cấp từ bản cũ; các yêu cầu báo giá đã có vẫn giữ nguyên.
+
+## Báo giá
+Vào **/admin → Báo giá → Lập báo giá mới**, hoặc bấm **+ Lập báo giá** ở một yêu cầu của khách để điền sẵn thông tin.
+
+- **Trước khi gửi báo giá đầu tiên**: quản trị chính vào **Mẫu báo giá** điền điện thoại, tài khoản ngân hàng, và sửa điều khoản thanh toán, bảo hành theo đúng chính sách của công ty (nội dung có sẵn chỉ là mẫu).
+- **Lấy file PDF**: ở bản in bấm **In / Lưu PDF**, mục Máy in chọn "Lưu dưới dạng PDF". Nên dùng Chrome hoặc Edge để có số trang.
+- **Loại tiền**: chọn trong form. Nếu đã nhập đơn giá, website hỏi có đổi theo tỷ giá không. Báo giá ngoại tệ có ghi tỷ giá thì in thêm số tiền quy đổi VND để tham khảo. Thêm loại tiền khác: một dòng trong `data/bao-gia.php`.
+- **Gõ số**: `12.500.000`, `12500000`, `1.250,50` hay `1,250.50` đều được. Rời khỏi ô, số được viết lại để bạn kiểm tra.
+- **Thuế GTGT**: chọn riêng từng dòng; mức mặc định đổi ở Mẫu báo giá.
+- **Quyền**: ai cũng lập, xem, in và nhân bản được. Chỉ người lập và quản trị chính sửa được. Chỉ quản trị chính xoá được và sửa Mẫu báo giá (có tài khoản ngân hàng).
+- **Số báo giá** `BG-năm-số thứ tự` tự tăng, không dùng lại số đã xoá.
 
 ## Song ngữ Việt – Anh
 - Bản tiếng Anh: thêm `?lang=en` vào địa chỉ, ví dụ `http://localhost/ryvina/?lang=en` (hoặc bấm nút **EN** trên menu). Lựa chọn được lưu bằng cookie.
@@ -76,5 +105,7 @@ Website được dựng từ thông tin đăng ký doanh nghiệp công khai (t�
 ## Đưa lên hosting
 1. Mua hosting PHP 8.x + MySQL và tên miền (vd. `ryvina.vn`).
 2. Upload toàn bộ thư mục qua File Manager/FTP, tạo CSDL và import `database.sql`, sửa `db` trong `config.php`.
-3. Cài SSL (Let's Encrypt), **xoá `admin/hash.php`**, đặt `notify_email` để nhận email báo giá.
-4. File `.htaccess` đã chặn truy cập trực tiếp `config.php`, `database.sql`, thư mục `includes/` và `data/`.
+3. **Đổi mật khẩu lần đầu trước khi upload**: trên máy XAMPP mở `http://localhost/ryvina/admin/hash.php`, nhập mật khẩu mới, chép mã vào `'password_hash'` trong `config.php`. Mật khẩu mặc định bị từ chối khi website chạy trên mạng. Không đưa `config.php` này lên GitHub.
+4. Cài SSL (Let's Encrypt), **xoá `admin/hash.php`**, đặt `notify_email` để nhận email báo giá.
+5. Mở `/admin` ngay, đăng nhập bằng `admin` và mật khẩu ở bước 3, tạo tài khoản riêng rồi thêm mọi người.
+6. File `.htaccess` đã chặn truy cập trực tiếp `config.php`, `database.sql`, thư mục `includes/` và `data/`.

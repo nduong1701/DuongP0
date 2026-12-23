@@ -1,130 +1,82 @@
 <?php
 define('IN_ADMIN', true);
 require __DIR__ . '/../includes/bootstrap.php';
+require __DIR__ . '/../includes/admin.php';
 
-$adm = $CONFIG['admin'];
-$loginError = '';
-
-// Đăng xuất
-if (isset($_GET['logout'])) {
-    unset($_SESSION['admin']);
-    header('Location: index.php');
-    exit;
-}
-
-// Đăng nhập (giới hạn 5 lần sai / 10 phút)
-if (empty($_SESSION['admin']) && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
-    $_SESSION['login_fail'] = array_filter($_SESSION['login_fail'] ?? [], fn($t) => $t > time() - 600);
-    if (count($_SESSION['login_fail']) >= 5) {
-        $loginError = 'Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau 10 phút.';
-    } elseif (!csrf_check(input_str($_POST, 'csrf'))) {
-        $loginError = 'Phiên đã hết hạn, vui lòng thử lại.';
-    } elseif (hash_equals($adm['username'], input_str($_POST, 'username'))
-              && password_verify(input_str($_POST, 'password'), $adm['password_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['admin'] = true;
-        $_SESSION['login_fail'] = [];
-        header('Location: index.php');
-        exit;
-    } else {
-        $_SESSION['login_fail'][] = time();
-        $loginError = 'Sai tên đăng nhập hoặc mật khẩu.';
-    }
-}
+[$pdo, $me] = admin_gate();
+$isOwner = $me['role'] === 'owner';
 
 $statuses = ['new' => 'Mới', 'processing' => 'Đang xử lý', 'quoted' => 'Đã báo giá', 'closed' => 'Đã đóng'];
-$pdo = !empty($_SESSION['admin']) ? db() : null;
-if ($pdo) {
-    try {
-        $pdo->query('SELECT 1 FROM quote_requests LIMIT 1');
-    } catch (PDOException $ex) {
-        // Có CSDL nhưng chưa import bảng → hiện hướng dẫn thay vì lỗi kỹ thuật
-        error_log('quote_requests unavailable: ' . $ex->getMessage());
-        $pdo = null;
-    }
+$people = [];
+foreach (admin_query($pdo, 'SELECT id, username, full_name, active FROM admin_users ORDER BY full_name') as $u) {
+    $people[(int)$u['id']] = $u;
 }
 $filter = input_str($_GET, 'status');
 if (!isset($statuses[$filter])) {
     $filter = '';
 }
 
-// Cập nhật trạng thái / xoá
-if ($pdo && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'))) {
-    $id = (int)($_POST['id'] ?? 0);
-    $newStatus = input_str($_POST, 'status');
-    if (isset($statuses[$newStatus])) {
-        $pdo->prepare('UPDATE quote_requests SET status = ? WHERE id = ?')->execute([$newStatus, $id]);
-    } elseif (isset($_POST['delete'])) {
-        $pdo->prepare('DELETE FROM quote_requests WHERE id = ?')->execute([$id]);
+// Đổi trạng thái / giao người phụ trách / xoá (chỉ quản trị chính)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'))) {
+    $id = (int)input_str($_POST, 'id');
+    $row = admin_query($pdo, 'SELECT id, status, assigned_to FROM quote_requests WHERE id = ?', [$id])->fetch();
+    $new = input_str($_POST, 'status');
+    $who = input_str($_POST, 'assigned');
+    if ($row && isset($_POST['status']) && isset($statuses[$new]) && $new !== $row['status']) {
+        admin_query($pdo, 'UPDATE quote_requests SET status = ? WHERE id = ?', [$new, $id]);
+        admin_log($pdo, $me['username'], 'request', "Yêu cầu #$id: " . $statuses[$row['status']] . ' → ' . $statuses[$new]);
+        if (!$row['assigned_to']) {
+            // Người xử lý đầu tiên thành người phụ trách
+            admin_query($pdo, 'UPDATE quote_requests SET assigned_to = ? WHERE id = ?', [$me['id'], $id]);
+        }
+    } elseif ($row && isset($_POST['assigned']) && $who === '' && $row['assigned_to']) {
+        admin_query($pdo, 'UPDATE quote_requests SET assigned_to = NULL WHERE id = ?', [$id]);
+        admin_log($pdo, $me['username'], 'request', "Yêu cầu #$id: bỏ người phụ trách");
+    } elseif ($row && isset($_POST['assigned']) && !empty($people[(int)$who]['active']) && (int)$who !== (int)$row['assigned_to']) {
+        admin_query($pdo, 'UPDATE quote_requests SET assigned_to = ? WHERE id = ?', [(int)$who, $id]);
+        admin_log($pdo, $me['username'], 'request', "Yêu cầu #$id: giao cho " . $people[(int)$who]['full_name']);
+    } elseif ($row && isset($_POST['delete']) && $isOwner) {
+        admin_query($pdo, 'DELETE FROM quote_requests WHERE id = ?', [$id]);
+        admin_query($pdo, 'UPDATE quotes SET request_id = NULL WHERE request_id = ?', [$id]);
+        admin_log($pdo, $me['username'], 'request', "Xoá yêu cầu #$id");
     }
-    header('Location: index.php' . ($filter ? '?status=' . $filter : ''));
+    admin_redirect('index.php' . ($filter ? '?status=' . $filter : ''));
+}
+
+$rows = $filter
+    ? admin_query($pdo, 'SELECT * FROM quote_requests WHERE status = ? ORDER BY id DESC', [$filter])->fetchAll()
+    : admin_query($pdo, 'SELECT * FROM quote_requests ORDER BY id DESC')->fetchAll();
+
+// Xuất CSV (mở được bằng Excel)
+if (isset($_GET['export'])) {
+    admin_log($pdo, $me['username'], 'request', 'Xuất Excel ' . count($rows) . ' yêu cầu');
+    header('Content-Type: text/csv; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="yeu-cau-bao-gia-' . date('Ymd') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['ID', 'Ngày', 'Họ tên', 'Công ty', 'Điện thoại', 'Email', 'Sản phẩm', 'Số lượng', 'Nội dung', 'Ngôn ngữ', 'Trạng thái', 'Phụ trách']);
+    foreach ($rows as $r) {
+        // Chặn CSV/formula injection khi mở bằng Excel
+        $safe = array_map(fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) && !preg_match('/^\+[0-9\s().-]+$/', (string)$v) ? "'" . $v : $v, [
+            $r['id'], $r['created_at'], $r['full_name'], $r['company'], $r['phone'], $r['email'],
+            $r['product'], $r['quantity'], $r['message'], strtoupper($r['lang'] ?? 'vi'), $statuses[$r['status']] ?? $r['status'],
+            $people[(int)$r['assigned_to']]['full_name'] ?? '',
+        ]);
+        fputcsv($out, $safe);
+    }
     exit;
 }
 
-$rows = [];
-if ($pdo) {
-    if ($filter) {
-        $st = $pdo->prepare('SELECT * FROM quote_requests WHERE status = ? ORDER BY id DESC');
-        $st->execute([$filter]);
-    } else {
-        $st = $pdo->query('SELECT * FROM quote_requests ORDER BY id DESC');
-    }
-    $rows = $st->fetchAll();
-
-    // Xuất CSV (mở được bằng Excel)
-    if (isset($_GET['export'])) {
-        header('Content-Type: text/csv; charset=UTF-8');
-        header('Content-Disposition: attachment; filename="yeu-cau-bao-gia-' . date('Ymd') . '.csv"');
-        $out = fopen('php://output', 'w');
-        fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, ['ID', 'Ngày', 'Họ tên', 'Công ty', 'Điện thoại', 'Email', 'Sản phẩm', 'Số lượng', 'Nội dung', 'Ngôn ngữ', 'Trạng thái']);
-        foreach ($rows as $r) {
-            // Chặn CSV/formula injection khi mở bằng Excel
-            $safe = array_map(fn($v) => preg_match('/^[=+\-@\t\r]/', (string)$v) && !preg_match('/^\+[0-9\s().-]+$/', (string)$v) ? "'" . $v : $v, [
-                $r['id'], $r['created_at'], $r['full_name'], $r['company'], $r['phone'], $r['email'],
-                $r['product'], $r['quantity'], $r['message'], strtoupper($r['lang'] ?? 'vi'), $statuses[$r['status']] ?? $r['status'],
-            ]);
-            fputcsv($out, $safe);
-        }
-        exit;
-    }
+$quotes = [];
+foreach (admin_query($pdo, 'SELECT id, number, request_id FROM quotes WHERE request_id IS NOT NULL ORDER BY id') as $q) {
+    $quotes[(int)$q['request_id']][] = $q;
 }
-$defaultPw = password_verify('RyVina@2026', $adm['password_hash']);
-?><!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Quản trị – R&amp;Y VINA</title>
-<link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
-<link rel="icon" type="image/png" href="<?= e(asset('assets/img/favicon.png')) ?>">
-</head>
-<body class="admin-body">
-<?php if (empty($_SESSION['admin'])): ?>
-  <div class="login-wrap">
-    <form method="post" class="form-card login-card">
-      <div class="brand"><img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA"><small>Quản trị<br>website</small></div>
-      <?php if ($loginError): ?><div class="alert alert-error"><?= e($loginError) ?></div><?php endif; ?>
-      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-      <label>Tên đăng nhập<input type="text" name="username" required autofocus autocomplete="username"></label>
-      <label>Mật khẩu<input type="password" name="password" required autocomplete="current-password"></label>
-      <button class="btn btn-primary btn-block" name="login" value="1">Đăng nhập</button>
-      <p class="muted"><a href="../index.php">← Về trang chủ</a></p>
-    </form>
-  </div>
-<?php else: ?>
-  <header class="admin-bar">
-    <strong>R&amp;Y VINA – Yêu cầu báo giá</strong>
-    <span><a href="../index.php" target="_blank">Xem website</a> · <a href="?logout=1">Đăng xuất</a></span>
-  </header>
-  <div class="container admin-main">
-    <?php if ($defaultPw): ?>
-      <div class="alert alert-error">Bạn đang dùng mật khẩu mặc định. Hãy tạo mật khẩu mới tại <a href="hash.php">admin/hash.php</a> và dán vào <code>config.php</code>.</div>
-    <?php endif; ?>
-    <?php if (!$pdo): ?>
-      <div class="alert alert-error">Không kết nối được cơ sở dữ liệu. Kiểm tra MySQL trong XAMPP đã bật và đã import <code>database.sql</code>.</div>
-    <?php else: ?>
+
+admin_head('Yêu cầu báo giá');
+admin_bar($me, 'requests');
+?>
+  <main class="container admin-main">
+      <h1 class="admin-title">Yêu cầu báo giá</h1>
       <div class="admin-tools">
         <nav class="tabs">
           <a href="index.php" class="<?= $filter === '' ? 'active' : '' ?>">Tất cả</a>
@@ -137,7 +89,7 @@ $defaultPw = password_verify('RyVina@2026', $adm['password_hash']);
       <?php else: ?>
         <div class="table-wrap">
           <table class="admin-table">
-            <thead><tr><th>#</th><th>Ngày</th><th>Khách hàng</th><th>Liên hệ</th><th>Sản phẩm</th><th>Nội dung</th><th>Trạng thái</th><th></th></tr></thead>
+            <thead><tr><th>#</th><th>Ngày</th><th>Khách hàng</th><th>Liên hệ</th><th>Sản phẩm</th><th>Nội dung</th><th>Trạng thái</th><th>Phụ trách</th><th>Báo giá</th><?php if ($isOwner): ?><th></th><?php endif; ?></tr></thead>
             <tbody>
             <?php foreach ($rows as $r): ?>
               <tr>
@@ -150,25 +102,40 @@ $defaultPw = password_verify('RyVina@2026', $adm['password_hash']);
                 <td>
                   <form method="post">
                     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
-                    <select name="status" onchange="this.form.submit()" class="status-<?= e($r['status']) ?>">
+                    <select name="status" onchange="this.form.submit()" class="status-<?= e($r['status']) ?>" aria-label="Trạng thái yêu cầu #<?= (int)$r['id'] ?>">
                       <?php foreach ($statuses as $k => $v): ?><option value="<?= e($k) ?>" <?= $r['status'] === $k ? 'selected' : '' ?>><?= e($v) ?></option><?php endforeach; ?>
                     </select>
                   </form>
                 </td>
+                <td>
+                  <form method="post">
+                    <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                    <select name="assigned" onchange="this.form.submit()" aria-label="Người phụ trách yêu cầu #<?= (int)$r['id'] ?>">
+                      <option value="">Chưa có</option>
+                      <?php foreach ($people as $pid => $u): $mine = $pid === (int)$r['assigned_to']; if (!$u['active'] && !$mine) continue; ?>
+                      <option value="<?= $pid ?>" <?= $mine ? 'selected' : '' ?>><?= e($u['full_name'] . ($u['active'] ? '' : ' (đã khoá)')) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </form>
+                </td>
+                <td class="quote-links">
+                  <?php foreach ($quotes[(int)$r['id']] ?? [] as $q): ?><a href="bao-gia-in.php?id=<?= (int)$q['id'] ?>"><?= e($q['number']) ?></a><?php endforeach; ?>
+                  <a href="bao-gia-sua.php?request=<?= (int)$r['id'] ?>">+ Lập báo giá</a>
+                </td>
+                <?php if ($isOwner): ?>
                 <td>
                   <form method="post" onsubmit="return confirm('Xoá yêu cầu này?')">
                     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
                     <button class="link-danger" name="delete" value="1">Xoá</button>
                   </form>
                 </td>
+                <?php endif; ?>
               </tr>
             <?php endforeach; ?>
             </tbody>
           </table>
         </div>
       <?php endif; ?>
-    <?php endif; ?>
-  </div>
-<?php endif; ?>
+  </main>
 </body>
 </html>

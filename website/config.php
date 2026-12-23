@@ -19,8 +19,8 @@ return [
         'representative' => 'LEE JAEJEON',
         // Địa chỉ theo đăng ký thuế – nên đối chiếu lại (tên phường có thể
         // đã thay đổi sau sắp xếp đơn vị hành chính 2025)
-        'address'   => "Phòng 0907, Tòa C2 D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội",
-        'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Cau Giay, Hanoi, Vietnam",
+        'address'   => "Phòng 0907, Tòa C2 D'Capitale, 119 Trần Duy Hưng, Phường Yên Hòa, Hà Nội",
+        'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Yen Hoa Ward, Hanoi, Vietnam",
 
         // [CẬP NHẬT] thông tin liên hệ
         'hotline'   => '',            // ví dụ: '0912 345 678'
@@ -46,9 +46,10 @@ return [
         'sqlite_path' => __DIR__ . '/data/ryvina.sqlite',
     ],
 
-    // Trang quản trị: /admin  – ĐỔI MẬT KHẨU NGAY sau khi cài.
-    // Tạo hash mới: mở http://localhost/ryvina/admin/hash.php
-    // Mật khẩu mặc định: RyVina@2026
+    // Trang quản trị: /admin. Tài khoản dưới đây chỉ dùng cho LẦN ĐĂNG NHẬP ĐẦU TIÊN,
+    // để tạo tài khoản riêng của bạn; sau đó thêm người ở mục Tài khoản trong trang quản trị.
+    // Mật khẩu mặc định RyVina@2026 chỉ dùng được trên máy chạy XAMPP. Trước khi đưa lên
+    // hosting phải đổi: tạo hash mới tại http://localhost/ryvina/admin/hash.php
     'admin' => [
         'username'      => 'admin',
         'password_hash' => '$2y$10$.BlA1uX38azAWyAjx0qem.FUTC2dXP2OtCB5/gS5FZT7JFVOy/oyu',
