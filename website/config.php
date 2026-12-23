@@ -19,8 +19,8 @@ return [
         'representative' => 'LEE JAEJEON',
         // Địa chỉ theo đăng ký thuế – nên đối chiếu lại (tên phường có thể
         // đã thay đổi sau sắp xếp đơn vị hành chính 2025)
-        'address'   => "Phòng 0907, Tòa C2 D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội",
-        'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Cau Giay, Hanoi, Vietnam",
+        'address'   => "Phòng 0907, Tòa C2 D'Capitale, 119 Trần Duy Hưng, Phường Yên Hòa, Hà Nội",
+        'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Yen Hoa Ward, Hanoi, Vietnam",
 
         // [CẬP NHẬT] thông tin liên hệ
         'hotline'   => '',            // ví dụ: '0912 345 678'

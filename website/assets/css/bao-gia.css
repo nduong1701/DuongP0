@@ -55,9 +55,9 @@
 .s-page > * > tr > td { padding: 0; }
 .sheet, .sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .sheet p, .sheet dl, .sheet dd, .sheet ul { margin: 0; }
-.s-head { display: flex; justify-content: space-between; align-items: center; gap: 10mm; padding: 6mm 0 4mm; border-bottom: 1px solid var(--line); border-top: 2mm solid; border-image: linear-gradient(90deg, var(--logo-blue), var(--logo-green)) 1; border-image-width: 2mm 0 0; }
+.s-head { display: flex; justify-content: space-between; align-items: center; gap: 5mm; padding: 6mm 0 4mm; border-bottom: 1px solid var(--line); border-top: 2mm solid; border-image: linear-gradient(90deg, var(--logo-blue), var(--logo-green)) 1; border-image-width: 2mm 0 0; }
 .s-head img { width: 44mm; height: auto; flex: none; }
-.s-head div { text-align: right; font-size: 8.8pt; color: var(--muted); }
+.s-head div { text-align: right; text-wrap: balance; font-size: 8.6pt; color: var(--muted); }
 .s-head strong { display: block; font-size: 12pt; color: var(--deep); }
 .sheet h1 { font-size: 20pt; text-align: center; margin: 7mm 0 5mm; letter-spacing: .5px; }
 .sheet h1 small { display: block; font-size: 9.6pt; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 1mm; }
