@@ -2,6 +2,9 @@
 /**
  * DANH MỤC SẢN PHẨM & DỊCH VỤ
  * --------------------------------------------------------------
+ * Robot Dobot, FAIRINO và thiết bị thị giác SmartMore: xem data/hang-chinh.php.
+ * File này chứa nhóm hãng ('groups'), dụng cụ gia công, dịch vụ và ngành phục vụ.
+ *
  * Dữ liệu khai báo đã biết: công ty có nhập khẩu dụng cụ cắt gọt kim loại
  * (theo dữ liệu hải quan công khai). Các nhóm hàng dưới đây là danh mục
  * điển hình của nhà phân phối dụng cụ cắt gọt – hãy sửa / thêm / xoá cho
@@ -11,7 +14,20 @@
  */
 
 return [
-    'categories' => [
+    // Các nhóm lớn trên website, hiển thị theo đúng thứ tự này. 'brand' => true: hãng chủ lực.
+    'groups' => [
+        'dobot'     => ['name' => 'Dobot', 'title' => 'Robot Dobot', 'brand' => true, 'image' => 'dobot-cr10a.webp',
+                        'intro' => 'Cobot công nghiệp 3 – 30 kg, robot để bàn, robot giáo dục và robot AI.'],
+        'fairino'   => ['name' => 'FAIRINO', 'title' => 'Robot FAIRINO', 'brand' => true, 'image' => 'fairino-fr5.webp',
+                        'intro' => 'Cobot 6 trục dòng FR, tải trọng 3 – 30 kg, tầm với tới 1.900 mm.'],
+        'smartmore' => ['name' => 'SmartMore', 'title' => 'Thị giác máy SmartMore', 'brand' => true, 'image' => 'smartmore-vn4000.webp',
+                        'intro' => 'Camera thông minh, máy đọc mã vạch / QR và phần mềm kiểm tra bằng AI.'],
+        'dung-cu'   => ['name' => 'Dụng cụ gia công', 'title' => 'Dụng cụ gia công', 'brand' => false,
+                        'intro' => 'Dao phay, mũi khoan, taro, dao tiện, đầu kẹp và dụng cụ đo.'],
+    ],
+
+    // Danh mục không khai báo 'group' thì thuộc nhóm 'dung-cu'
+    'categories' => (require __DIR__ . '/hang-chinh.php') + [
         'dao-phay' => [
             'name'  => 'Dao phay',
             'icon'  => 'endmill',
@@ -93,13 +109,13 @@ return [
     ],
 
     'services' => [
-        ['icon' => 'globe',   'title' => 'Nhập khẩu & phân phối', 'text' => 'Nhập khẩu trực tiếp dụng cụ cắt gọt, đồ gá và vật tư công nghiệp; cung ứng ổn định cho nhà máy.'],
-        ['icon' => 'gear',    'title' => 'Tư vấn giải pháp gia công', 'text' => 'Chọn dao, chế độ cắt và lớp phủ phù hợp vật liệu, giúp tăng tuổi thọ dao và giảm thời gian chu kỳ.'],
+        ['icon' => 'globe',   'title' => 'Nhập khẩu & phân phối', 'text' => 'Nhập khẩu và phân phối robot, thiết bị thị giác máy, dụng cụ cắt gọt và đồ gá; cung ứng ổn định cho nhà máy.'],
+        ['icon' => 'gear',    'title' => 'Tư vấn giải pháp', 'text' => 'Chọn robot theo tải trọng và tầm với, chọn camera / máy đọc mã theo ứng dụng, chọn dao và chế độ cắt theo vật liệu.'],
         ['icon' => 'truck',   'title' => 'Giao hàng nhanh', 'text' => 'Giao hàng tận nhà máy tại Hà Nội và các khu công nghiệp miền Bắc.'],
         ['icon' => 'shield',  'title' => 'Hàng chính hãng', 'text' => 'Hàng hoá có nguồn gốc rõ ràng, đầy đủ chứng từ nhập khẩu và hoá đơn VAT.'],
     ],
 
     'industries' => [
-        'Gia công cơ khí chính xác', 'Linh kiện điện tử', 'Ô tô – xe máy', 'Khuôn mẫu', 'Chế tạo máy', 'Thiết bị công nghiệp',
+        'Gia công cơ khí chính xác', 'Linh kiện điện tử', 'Ô tô – xe máy', 'Khuôn mẫu', 'Chế tạo máy', 'Thiết bị công nghiệp', 'Đóng gói – kho vận', 'Giáo dục – đào tạo nghề',
     ],
 ];

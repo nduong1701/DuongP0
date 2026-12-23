@@ -29,6 +29,23 @@ if (!defined('IN_ADMIN')) {
 define('LANG', $lang);
 
 $CATALOG = require __DIR__ . '/../data/' . (LANG === 'en' ? 'catalog.en.php' : 'catalog.php');
+// $PRODUCTS: mọi sản phẩm theo mã. Mã lấy từ 'slug', tên file ảnh, hoặc mã danh mục + số thứ tự (dao-phay-1).
+$PRODUCTS = [];
+foreach ($CATALOG['categories'] as $cid => &$cat) {
+    $cat['group'] ??= 'dung-cu';
+    foreach ($cat['products'] as $i => &$p) {
+        $slug = $p['slug'] ?? (empty($p['image']) ? '' : pathinfo($p['image'], PATHINFO_FILENAME));
+        if ($slug === '' || isset($PRODUCTS[$slug])) {
+            $slug = $cid . '-' . ($i + 1);
+        }
+        $p['slug'] = $slug;
+        $p['cat'] = $cid;
+        $PRODUCTS[$slug] = $p;
+    }
+    unset($p);
+}
+unset($cid, $cat, $slug, $i);
+$USES = require __DIR__ . '/../data/ung-dung.php';
 
 $C = $CONFIG['company'];
 if (LANG === 'en') {
@@ -40,6 +57,7 @@ if (LANG === 'en') {
 }
 
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/parts.php';
 
 /** Chọn chuỗi theo ngôn ngữ hiện tại: tr('Tiếng Việt', 'English') */
 function tr(string $vi, string $en): string
@@ -82,6 +100,78 @@ function current_url_for(string $l): string
     unset($q['lang']);
     $q['lang'] = $l;
     return basename($_SERVER['SCRIPT_NAME'] ?? 'index.php') . '?' . http_build_query($q);
+}
+
+/** Các danh mục thuộc một nhóm hãng (dobot, fairino, smartmore, dung-cu) */
+function group_cats(string $group): array
+{
+    global $CATALOG;
+    return array_filter($CATALOG['categories'], fn($c) => $c['group'] === $group);
+}
+
+/** Link trang chi tiết của một sản phẩm */
+function product_url(array $p): string
+{
+    return url('chi-tiet.php?sp=' . urlencode($p['slug']));
+}
+
+/** Link tới form báo giá, điền sẵn tên sản phẩm hoặc nhu cầu */
+function quote_url(string $about = ''): string
+{
+    return url('lien-he.php' . ($about === '' ? '' : '?san-pham=' . urlencode($about)) . '#bao-gia');
+}
+
+/** Đường dẫn ảnh sản phẩm ('' nếu không có). $large: ảnh lớn trong products/lg/ nếu có. */
+function product_img(array $p, bool $large = false): string
+{
+    if (empty($p['image'])) {
+        return '';
+    }
+    $lg = 'assets/img/products/lg/' . $p['image'];
+    return $large && is_file(__DIR__ . '/../' . $lg) ? $lg : 'assets/img/products/' . $p['image'];
+}
+
+/** Tên sản phẩm bỏ tên hãng ở đầu: "Dobot CR10A" → "CR10A" */
+function short_name(string $name): string
+{
+    return preg_replace('/^(Dobot|FAIRINO|SmartMore)\s+/i', '', $name);
+}
+
+/**
+ * Các robot có đủ tải trọng và tầm với, xếp từ nhỏ đến lớn (bảng chọn robot).
+ * Sản phẩm gồm nhiều cỡ ("5 / 10 / 20 kg") được tách thành từng dòng.
+ */
+function robot_list(): array
+{
+    global $CATALOG;
+    $nums = function (string $s): array {
+        $s = preg_replace('/\(.*$/', '', $s);
+        preg_match_all('/\d+(?:\.\d+)?/', $s, $m);
+        $g = (bool)preg_match('/\d\s*g\b/', $s);
+        return array_map(fn($n) => $g ? $n / 1000 : (float)$n, $m[0]);
+    };
+    $list = [];
+    foreach ($CATALOG['categories'] as $cat) {
+        if (empty($cat['chon'])) {
+            continue;
+        }
+        foreach ($cat['products'] as $p) {
+            $kg = $nums($p['specs'][tr('Tải trọng', 'Payload')] ?? '');
+            $mm = $nums($p['specs'][tr('Tầm với', 'Reach')] ?? '');
+            $lap = explode(' / ', $p['specs'][tr('Độ lặp lại', 'Repeatability')] ?? '');
+            if (!$kg || count($kg) !== count($mm)) {
+                continue;
+            }
+            $names = explode(' / ', preg_match('/\((.+ \/ .+)\)/', $p['name'], $m) ? $m[1] : $p['name']);
+            foreach ($kg as $i => $n) {
+                $list[] = ['p' => $p, 'brand' => $cat['group'], 'kg' => $n, 'mm' => $mm[$i],
+                           'name' => short_name(count($names) === count($kg) ? $names[$i] : $p['name']),
+                           'lap' => count($lap) === count($kg) && $lap[$i] !== '' ? str_replace(' mm', '', $lap[$i]) . ' mm' : ''];
+            }
+        }
+    }
+    usort($list, fn($a, $b) => [$a['kg'], $a['mm']] <=> [$b['kg'], $b['mm']]);
+    return $list;
 }
 
 /** Escape output */

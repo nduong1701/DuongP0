@@ -3,7 +3,10 @@
 Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 0108186920), viết bằng PHP thuần + MySQL, chạy trực tiếp trên XAMPP – không cần framework.
 
 ## Tính năng
-- Trang chủ, Giới thiệu, Sản phẩm (lọc theo danh mục + tìm kiếm tức thì, không dấu vẫn tìm được), Dịch vụ, Liên hệ.
+- Trang chủ, Sản phẩm (lọc theo hãng, theo danh mục + tìm kiếm tức thì, không dấu vẫn tìm được), Ứng dụng, Dịch vụ, Giới thiệu, Liên hệ.
+- **Menu sản phẩm có ảnh**: rê chuột vào "Sản phẩm" (hoặc bấm mũi tên trên điện thoại) để thấy ngay các nhóm hàng.
+- **Trang chi tiết cho từng sản phẩm** (`chi-tiet.php?sp=…`): ảnh lớn, thông số đầy đủ, ứng dụng phù hợp, thông tin cần gửi khi hỏi giá, sản phẩm liên quan.
+- **Trang Ứng dụng** (`ung-dung.php`): chọn thiết bị theo công đoạn, và **bảng chọn robot** theo tải trọng, tầm với, hãng.
 - **Form yêu cầu báo giá**: kiểm tra dữ liệu, chống spam (CSRF token, honeypot, giới hạn tần suất), lưu vào MySQL, tuỳ chọn gửi email thông báo.
 - **Trang quản trị** `/admin`: xem yêu cầu báo giá, đổi trạng thái (Mới / Đang xử lý / Đã báo giá / Đã đóng), xoá, xuất Excel (CSV).
 - **Song ngữ Việt – Anh**: nút chuyển VI | EN trên header, ghi nhớ lựa chọn; thẻ hreflang cho SEO; yêu cầu báo giá ghi lại ngôn ngữ khách dùng (nhãn EN trong trang quản trị).
@@ -27,7 +30,7 @@ Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 010818
 ## Song ngữ Việt – Anh
 - Bản tiếng Anh: thêm `?lang=en` vào địa chỉ, ví dụ `http://localhost/ryvina/?lang=en` (hoặc bấm nút **EN** trên menu). Lựa chọn được lưu bằng cookie.
 - Chữ trên giao diện nằm ngay trong từng trang dưới dạng `tr('Tiếng Việt', 'English')` – sửa câu nào thì sửa cả hai vế.
-- Sản phẩm/dịch vụ tiếng Anh: `data/catalog.en.php` (giữ nguyên mã danh mục như `dao-phay`, `mui-khoan` để link chạy đúng ở cả hai ngôn ngữ). **Thêm sản phẩm thì thêm ở cả `catalog.php` và `catalog.en.php`.**
+- Sản phẩm/dịch vụ tiếng Anh: `data/catalog.en.php` (giữ nguyên mã danh mục như `dao-phay`, `mui-khoan` để link chạy đúng ở cả hai ngôn ngữ). **Thêm dụng cụ thì thêm ở cả `catalog.php` và `catalog.en.php`.** Riêng robot và thiết bị thị giác nằm chung một file `data/hang-chinh.php`, mỗi câu viết dạng `tr('Tiếng Việt', 'English')`.
 - Địa chỉ & giờ làm việc tiếng Anh: `address_en`, `working_hours_en` trong `config.php`.
 - Đã cài bản cũ (chưa song ngữ)? Chạy lệnh nâng cấp CSDL ở cuối `database.sql`.
 
@@ -36,22 +39,36 @@ Website giới thiệu doanh nghiệp cho **CÔNG TY TNHH R&Y VINA** (MST 010818
 | Muốn sửa | File |
 |---|---|
 | Tên, địa chỉ, SĐT, email, Zalo, giờ làm việc, bản đồ | `config.php` |
-| Danh mục sản phẩm, sản phẩm, thông số, dịch vụ, ngành phục vụ | `data/catalog.php` (tiếng Việt), `data/catalog.en.php` (tiếng Anh) |
+| Robot Dobot, FAIRINO, thiết bị SmartMore (cả hai ngôn ngữ) | `data/hang-chinh.php` |
+| Ảnh sản phẩm | `assets/img/products/` (nên 480 × 360, `.webp` / `.jpg` / `.png`), tên file ghi ở `'image'` của sản phẩm. Ảnh lớn cho trang chi tiết: cùng tên file, đặt trong `assets/img/products/lg/` (960 × 720), không bắt buộc |
+| Các ứng dụng và thiết bị gợi ý (cả hai ngôn ngữ) | `data/ung-dung.php`, ảnh trong `assets/img/ung-dung/` (720 × 450) |
+| Ba sản phẩm trên banner trang chủ | `$showcase` ở đầu `index.php`, ảnh nền trong suốt trong `assets/img/banner/` |
+| Ảnh dải sản phẩm ở đầu trang mỗi hãng | `assets/img/banner/day-dobot.webp`, `day-fairino.webp`, `day-smartmore.webp` |
+| Tên và thứ tự nhóm hãng, dụng cụ gia công, dịch vụ, ngành phục vụ | `data/catalog.php` (tiếng Việt), `data/catalog.en.php` (tiếng Anh) |
 | Logo, icon trình duyệt | `assets/img/` (`logo.png`, `logo-mark.png`, `favicon.png`, `apple-touch-icon.png`) |
 | Màu sắc, font, bố cục | `assets/css/style.css` (biến màu ở đầu file) |
 | Header / menu / footer | `includes/header.php`, `includes/footer.php` |
-| Nội dung từng trang | `index.php`, `gioi-thieu.php`, `san-pham.php`, `dich-vu.php`, `lien-he.php` |
+| Bảng danh mục trên menu, thẻ sản phẩm, dải kêu gọi liên hệ | `includes/parts.php` |
+| Nội dung từng trang | `index.php`, `san-pham.php`, `chi-tiet.php`, `ung-dung.php`, `dich-vu.php`, `gioi-thieu.php`, `lien-he.php` |
+
+**Địa chỉ trang chi tiết**: mã sau `?sp=` là tên file ảnh (`dobot-cr10a.webp` → `chi-tiet.php?sp=dobot-cr10a`). Sản phẩm chưa có ảnh thì lấy mã danh mục và số thứ tự (`dao-phay-1`), nên đổi thứ tự là đổi địa chỉ. Muốn cố định thì thêm `'slug' => 'ma-rieng'` cho sản phẩm đó.
+
+**Bảng chọn robot** tự lấy từ dòng `Tải trọng` và `Tầm với` của các nhóm có `'chon' => true` trong `data/hang-chinh.php`. Thêm robot mới vào nhóm đó là tự xuất hiện.
 
 Gợi ý yêu cầu cho Claude (extension VS Code), mở thư mục `C:\xampp\htdocs\ryvina`:
 - *"Thêm 10 sản phẩm mũi khoan theo file Excel này vào data/catalog.php"*
-- *"Thêm ảnh thật cho sản phẩm: đặt ảnh trong assets/img và hiển thị thay cho icon"*
+- *"Thêm ảnh thật cho nhóm dao phay: ảnh trong assets/img/products, khai báo 'image' trong catalog.php và catalog.en.php"*
 - *"Thêm bản tiếng Hàn (ko) cho website, làm giống cách bản tiếng Anh đang làm"*
 - *"Thêm trang Tin tức có quản trị bài viết trong /admin"*
 
 ## Thông tin cần công ty xác nhận trước khi đưa lên mạng
 Website được dựng từ thông tin đăng ký doanh nghiệp công khai (tên, MST, ngày thành lập, người đại diện, địa chỉ) và dữ liệu hải quan cho thấy công ty nhập khẩu dụng cụ cắt gọt kim loại. Các phần sau là **nội dung mẫu**, cần sửa theo thực tế:
 - Số điện thoại, email, Zalo (đang để trống – tự ẩn khỏi giao diện).
-- Danh sách sản phẩm, thông số và **các hãng phân phối** trong `data/catalog.php` và `data/catalog.en.php`.
+- Danh sách dụng cụ gia công và thông số trong `data/catalog.php` và `data/catalog.en.php`.
+- Robot và thiết bị thị giác trong `data/hang-chinh.php`: thông số lấy từ tài liệu công khai của Dobot, FAIRINO, SmartMore (12/2026). Xoá các mẫu công ty không bán.
+- **Ảnh sản phẩm, ảnh ứng dụng và ảnh trên banner** thuộc về Dobot, FAIRINO và SmartMore: xác nhận với từng hãng rằng công ty được dùng ảnh trên website.
+- Ảnh **Dobot CR16AL** lấy đúng từ trang của Dobot nhưng thân robot in chữ "CR10A": nên xin Dobot ảnh đúng mẫu.
+- Thiết bị gợi ý cho từng ứng dụng trong `data/ung-dung.php`: kỹ sư của công ty nên xem lại.
 - Bản dịch tiếng Anh: nên nhờ người thạo tiếng Anh kỹ thuật duyệt lại trước khi chạy chính thức.
 - Tầm nhìn / sứ mệnh / quy trình dịch vụ, các con số trên trang chủ ("24h phản hồi"…).
 - Địa chỉ: đối chiếu lại tên phường sau sắp xếp đơn vị hành chính 2025.
