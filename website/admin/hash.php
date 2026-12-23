@@ -1,16 +1,18 @@
 <?php
 /**
- * Công cụ tạo mã hash mật khẩu quản trị.
- * Chỉ chạy được trên máy local (XAMPP). Sau khi đổi mật khẩu có thể xoá file này.
+ * Công cụ tạo mã hash mật khẩu, chỉ chạy được trên máy local (XAMPP). Dùng khi:
+ * - đổi mật khẩu trong config.php trước khi đưa website lên hosting;
+ * - quản trị chính duy nhất quên mật khẩu: dán mã vào cột password_hash của bảng admin_users.
  */
 define('IN_ADMIN', true);
 require __DIR__ . '/../includes/bootstrap.php';
+require __DIR__ . '/../includes/admin.php';
 
-$local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+$local = is_local();
 $hash = '';
 if ($local && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_POST, 'csrf'))) {
     $pw = input_str($_POST, 'password');
-    if (strlen($pw) >= 10) {
+    if (password_problem($pw, $pw) === '') {
         $hash = password_hash($pw, PASSWORD_DEFAULT);
     }
 }
@@ -29,7 +31,7 @@ if ($local && $_SERVER['REQUEST_METHOD'] === 'POST' && csrf_check(input_str($_PO
     <button class="btn btn-primary btn-block">Tạo mã hash</button>
   </form>
   <?php if ($hash): ?>
-    <p>Copy dòng dưới và dán vào <code>'password_hash'</code> trong <code>config.php</code>:</p>
+    <p>Copy dòng dưới và dán vào <code>'password_hash'</code> trong <code>config.php</code> (hoặc cột <code>password_hash</code> của bảng <code>admin_users</code> nếu quên mật khẩu):</p>
     <textarea readonly rows="3" onclick="this.select()"><?= e($hash) ?></textarea>
   <?php endif; ?>
 <?php endif; ?>

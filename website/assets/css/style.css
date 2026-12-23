@@ -429,8 +429,12 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); bord
 .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
 .login-card { width: 100%; max-width: 400px; }
 .login-card .brand { margin-bottom: 20px; }
+.login-card .btn + .muted { margin: 16px 0 0; }
+.login-card h1, .admin-cols h2, .admin-title { font-size: 1.35rem; margin: 0 0 14px; }
 .admin-bar { background: var(--deep); color: #fff; display: flex; justify-content: space-between; padding: 14px 20px; flex-wrap: wrap; gap: 10px; }
-.admin-bar a { color: var(--on-dark); }
+.admin-bar a { color: var(--on-dark); white-space: nowrap; }
+.admin-bar nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.admin-bar [aria-current] { color: #fff; font-weight: 700; box-shadow: 0 2px 0 var(--lime); }
 .admin-main { padding-top: 24px; padding-bottom: 40px; }
 .admin-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -443,7 +447,15 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--blue); bord
 .admin-table .msg { max-width: 280px; }
 .admin-table select { padding: 6px 8px; font-size: .85rem; }
 .status-new { border-color: var(--blue) !important; } .status-quoted { border-color: #1bb35a !important; }
-.link-danger { background: none; border: 0; color: #c0392b; cursor: pointer; font: inherit; }
+.link-danger, .link-btn { background: none; border: 0; padding: 0; color: #c0392b; cursor: pointer; font: inherit; white-space: nowrap; }
+.link-btn { color: var(--blue); }
+.row-actions { display: flex; gap: 16px; }
+.is-locked td { color: var(--muted); background: var(--bg-alt); }
+.is-fail td { color: #a12a21; }
+.admin-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: start; margin: 32px 0; }
+.admin-log { min-width: 640px; }
+.temp-pw { margin: 10px 0; }
+.temp-pw code { display: inline-block; background: #fff; padding: 4px 10px; border-radius: 6px; font-size: 1.05rem; font-weight: 700; }
 
 /* Language switch */
 .header-actions { display: flex; align-items: center; gap: 6px; }

@@ -6,6 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+date_default_timezone_set('Asia/Ho_Chi_Minh');
 $CONFIG  = require __DIR__ . '/../config.php';
 // Cho phép chạy thử không cần MySQL: đặt biến môi trường RYVINA_DB_DRIVER=sqlite
 if (getenv('RYVINA_DB_DRIVER')) {
@@ -223,6 +224,7 @@ function db(): ?PDO
         } else {
             $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $d['host'], $d['port'], $d['name']);
             $pdo = new PDO($dsn, $d['user'], $d['pass'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+            $pdo->exec("SET time_zone = '+07:00'"); // ghi giờ Việt Nam dù hosting ở nước nào
         }
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     } catch (Throwable $ex) {

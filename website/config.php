@@ -46,9 +46,10 @@ return [
         'sqlite_path' => __DIR__ . '/data/ryvina.sqlite',
     ],
 
-    // Trang quản trị: /admin  – ĐỔI MẬT KHẨU NGAY sau khi cài.
-    // Tạo hash mới: mở http://localhost/ryvina/admin/hash.php
-    // Mật khẩu mặc định: RyVina@2026
+    // Trang quản trị: /admin. Tài khoản dưới đây chỉ dùng cho LẦN ĐĂNG NHẬP ĐẦU TIÊN,
+    // để tạo tài khoản riêng của bạn; sau đó thêm người ở mục Tài khoản trong trang quản trị.
+    // Mật khẩu mặc định RyVina@2026 chỉ dùng được trên máy chạy XAMPP. Trước khi đưa lên
+    // hosting phải đổi: tạo hash mới tại http://localhost/ryvina/admin/hash.php
     'admin' => [
         'username'      => 'admin',
         'password_hash' => '$2y$10$.BlA1uX38azAWyAjx0qem.FUTC2dXP2OtCB5/gS5FZT7JFVOy/oyu',
