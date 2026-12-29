@@ -92,7 +92,7 @@ Sản phẩm và thông tin liên hệ nên sửa trong trang quản trị (xem 
 | Ba sản phẩm trên banner trang chủ | `$showcase` ở đầu `index.php`, ảnh nền trong suốt trong `assets/img/banner/` |
 | Ảnh dải sản phẩm ở đầu trang mỗi hãng | `assets/img/banner/day-dobot.webp`, `day-fairino.webp`, `day-smartmore.webp` |
 | Tên và thứ tự nhóm hãng, dụng cụ gia công, dịch vụ, ngành phục vụ | `data/catalog.php` (tiếng Việt), `data/catalog.en.php` (tiếng Anh) |
-| Logo, icon trình duyệt | `assets/img/` (`logo.png`, `logo-mark.png`, `favicon.png`, `apple-touch-icon.png`) |
+| Logo, icon trình duyệt | `assets/img/` (`logo.svg`, `logo-mark.png`, `favicon.png`, `apple-touch-icon.png`) |
 | Màu sắc, font, bố cục | `assets/css/style.css` (biến màu ở đầu file) |
 | Header / menu / footer | `includes/header.php`, `includes/footer.php` |
 | Bảng danh mục trên menu, thẻ sản phẩm, dải kêu gọi liên hệ | `includes/parts.php` |
@@ -110,7 +110,7 @@ Gợi ý yêu cầu cho Claude (extension VS Code), mở thư mục `C:\xampp\ht
 
 ## Thông tin cần công ty xác nhận trước khi đưa lên mạng
 Website được dựng từ thông tin đăng ký doanh nghiệp công khai (tên, MST, ngày thành lập, người đại diện, địa chỉ) và dữ liệu hải quan cho thấy công ty nhập khẩu dụng cụ cắt gọt kim loại. Các phần sau là **nội dung mẫu**, cần sửa theo thực tế:
-- Số điện thoại, email, Zalo (đang để trống – tự ẩn khỏi giao diện): nhập ở **/admin → Công ty**.
+- Zalo (đang để trống – tự ẩn khỏi giao diện): nhập ở **/admin → Công ty**.
 - Danh sách dụng cụ gia công và thông số trong `data/catalog.php` và `data/catalog.en.php`.
 - Robot và thiết bị thị giác trong `data/hang-chinh.php`: thông số lấy từ tài liệu công khai của Dobot, FAIRINO, SmartMore (12/2026). Ẩn các mẫu công ty không bán.
 - **Ảnh sản phẩm, ảnh ứng dụng và ảnh trên banner** thuộc về Dobot, FAIRINO và SmartMore: xác nhận với từng hãng rằng công ty được dùng ảnh trên website.

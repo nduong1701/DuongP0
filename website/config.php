@@ -23,9 +23,9 @@ return [
         'address_en' => "Room 0907, C2 D'Capitale Building, 119 Tran Duy Hung St., Yen Hoa Ward, Hanoi, Vietnam",
 
         // Thông tin liên hệ: nên nhập ở mục Công ty trong trang quản trị, phần nhập ở đó được ưu tiên hơn file này
-        'hotline'   => '',            // ví dụ: '0912 345 678'
+        'hotline'   => '024 3201 0196',
         'phone'     => '',            // ví dụ: '024 xxxx xxxx'
-        'email'     => '',            // ví dụ: 'sales@ryvina.vn'
+        'email'     => 'Kythuat@rnyvina.vn',
         'zalo'      => '',            // số Zalo, ví dụ: '0912345678'
         'facebook'  => 'https://www.facebook.com/rnyvina',
         'working_hours' => 'Thứ 2 – Thứ 6: 8:00 – 17:00 | Thứ 7: 8:00 – 12:00',

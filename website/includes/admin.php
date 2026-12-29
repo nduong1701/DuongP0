@@ -344,7 +344,7 @@ function admin_card(string $title, string $error, string $fields): never
     ?>
   <main class="login-wrap">
     <form method="post" class="form-card login-card">
-      <div class="brand"><img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA"><small>Quản trị<br>website</small></div>
+      <div class="brand"><img src="<?= e(asset('assets/img/logo.svg')) ?>" width="615" height="148" alt="R&amp;Y VINA – Thoughts Become Things"><small>Quản trị<br>website</small></div>
       <?php if ($title): ?><h1><?= e($title) ?></h1><?php endif; ?>
       <?php if ($error): ?><div class="alert alert-error" role="alert"><?= e($error) ?></div><?php endif; ?>
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><?= $fields ?>

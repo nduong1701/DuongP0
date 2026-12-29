@@ -3,9 +3,8 @@
   <?php $tools = group_cats('dung-cu'); ?>
   <div class="container footer-grid">
     <div>
-      <div class="brand brand-light">
-        <img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA">
-        <small>Industrial Tools<br>&amp; Solutions</small>
+      <div class="brand">
+        <img src="<?= e(asset('assets/img/logo.svg')) ?>" width="615" height="148" alt="R&amp;Y VINA – Thoughts Become Things">
       </div>
       <p class="footer-name"><?= e(tr($C['name_vi'], $C['name_en'])) ?></p>
       <p class="footer-about"><?= e(tr('Nhập khẩu và phân phối robot, thiết bị thị giác máy và dụng cụ gia công cơ khí.',

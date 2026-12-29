@@ -57,16 +57,16 @@ $nav = [
   <div class="container topbar-inner">
     <span><?= icon('pin', 'icon sm') ?><?= e($C['address']) ?></span>
     <span class="topbar-right">
+      <?php if ($C['hotline']): ?><a href="tel:<?= e(preg_replace('/\s+/', '', $C['hotline'])) ?>"><?= icon('phone', 'icon sm') ?><?= e($C['hotline']) ?></a><?php endif; ?>
       <?php if ($C['email']): ?><a href="mailto:<?= e($C['email']) ?>"><?= icon('mail', 'icon sm') ?><?= e($C['email']) ?></a><?php endif; ?>
-      <span><?= icon('clock', 'icon sm') ?><?= e($C['working_hours']) ?></span>
+      <span class="topbar-hours"><?= icon('clock', 'icon sm') ?><?= e($C['working_hours']) ?></span>
     </span>
   </div>
 </div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="<?= e(url('index.php')) ?>" aria-label="<?= e($C['short']) ?> – <?= e(tr('Trang chủ', 'Home')) ?>">
-      <img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA">
-      <small>Industrial Tools<br>&amp; Solutions</small>
+      <img src="<?= e(asset('assets/img/logo.svg')) ?>" width="615" height="148" alt="R&amp;Y VINA – Thoughts Become Things">
     </a>
     <div class="header-actions">
       <div class="lang-switch lang-mobile" role="group" aria-label="<?= e(tr('Ngôn ngữ', 'Language')) ?>">

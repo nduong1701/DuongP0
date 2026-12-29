@@ -35,7 +35,7 @@ $list = function (string $text): string {
     return $out;
 };
 $company = $t($c['name_vi'], $c['name_en']);
-$labels = array_filter([$t('Mã số thuế', 'Tax code') => $c['tax_code'], $t('Điện thoại', 'Phone') => $set['phone'], 'Email' => $set['email']]);
+$labels = array_filter([$t('Điện thoại', 'Phone') => $set['phone'], 'Email' => $set['email']]);
 ?><!DOCTYPE html>
 <html lang="<?= e($l) ?>">
 <head>
@@ -60,10 +60,11 @@ $labels = array_filter([$t('Mã số thuế', 'Tax code') => $c['tax_code'], $t(
   <!-- Bảng bao ngoài để đầu thư lặp lại ở mọi trang in -->
   <table class="s-page"><thead><tr><td>
     <header class="s-head">
-      <img src="<?= e(asset('assets/img/logo.png')) ?>" width="466" height="192" alt="R&amp;Y VINA">
+      <img src="<?= e(asset('assets/img/logo.svg')) ?>" width="615" height="148" alt="R&amp;Y VINA – Thoughts Become Things">
       <div>
         <strong><?= e($company) ?></strong>
         <p><?= e($t($c['address'], $c['address_en'])) ?></p>
+        <p><?= $t('Mã số thuế', 'Tax code') ?>: <?= e($c['tax_code']) ?></p>
         <p><?php $i = 0; foreach ($labels as $k => $v): ?><?= $i++ ? ' &nbsp;·&nbsp; ' : '' ?><span class="nw"><?= e($k) ?>: <?= e($v) ?></span><?php endforeach; ?></p>
         <?php if ($bank !== ''): ?><p><?= nl2br(e($bank)) ?></p><?php endif; ?>
       </div>
